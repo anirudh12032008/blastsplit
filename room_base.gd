@@ -5,8 +5,8 @@ signal die
 
 
 @onready var spwan = $Spawn
-@onready var goal = $Goal
-@onready var spike = $Spike
+@onready var goal = $Objects/Goal
+@onready var spike = $Objects/Spike
 
 
 func _ready() -> void:

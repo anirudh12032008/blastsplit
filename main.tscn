@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://cpsf22kanrhje" path="res://canvas_layer.gd" id="6_272bh"]
 [ext_resource type="FontFile" uid="uid://dm1ug3plcff3t" path="res://assets/PressStart2P-Regular.ttf" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://orb.tscn" id="8_5vw27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(480, 32)
@@ -84,3 +85,6 @@ offset_right = 48.0
 offset_bottom = 29.0
 theme_override_fonts/font = ExtResource("7_5vw27")
 text = "SHELL: true"
+
+[node name="Orb" parent="." unique_id=1912468218 instance=ExtResource("8_5vw27")]
+position = Vector2(240, 170)

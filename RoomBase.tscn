@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://room_base.gd" id="1_ppq8r"]
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="1_uswno"]
-[ext_resource type="Texture2D" uid="uid://o0tsajps0dqn" path="res://assets/images (1).png" id="2_ppq8r"]
-[ext_resource type="Texture2D" uid="uid://b8u5epjhr1b1j" path="res://assets/spike.png" id="3_k5p4w"]
+[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://goal.tscn" id="3_ppq8r"]
+[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://spike.tscn" id="4_ppq8r"]
+[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://orb.tscn" id="5_k5p4w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
 texture = ExtResource("1_uswno")
@@ -139,41 +140,24 @@ texture = ExtResource("1_uswno")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_sej8t")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_la2kg"]
-size = Vector2(20, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxten"]
-size = Vector2(16, 10)
-
 [node name="RoomBase" type="Node2D" unique_id=1877203312]
 script = ExtResource("1_ppq8r")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
 position = Vector2(-1, 0)
-tile_map_data = PackedByteArray("AAAAABAAAAABAAEAAAABABAAAAABAAEAAAACABAAAAABAAEAAAADABAAAAABAAEAAAAEABAAAAABAAEAAAAFABAAAAABAAEAAAAGABAAAAABAAEAAAAHABAAAAABAAEAAAAIABAAAAABAAEAAAAJABAAAAABAAEAAAAKABAAAAABAAEAAAALABAAAAABAAEAAAAMABAAAAABAAEAAAANABAAAAABAAEAAAAOABAAAAABAAEAAAAPABAAAAABAAEAAAAQABAAAAABAAEAAAARABAAAAABAAEAAAASABAAAAABAAEAAAATABAAAAABAAEAAAAUABAAAAABAAEAAAAVABAAAAABAAEAAAAWABAAAAABAAEAAAAXABAAAAABAAEAAAAYABAAAAABAAEAAAAZABAAAAABAAEAAAAaABAAAAABAAEAAAAbABAAAAABAAEAAAAcABAAAAABAAEAAAAdABAAAAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAABAAAAABAAEAAAABABAAAAABAAEAAAACABAAAAABAAEAAAADABAAAAABAAEAAAAEABAAAAABAAEAAAAFABAAAAABAAEAAAAGABAAAAABAAEAAAAHABAAAAABAAEAAAAIABAAAAABAAEAAAAJABAAAAABAAEAAAAKABAAAAABAAEAAAALABAAAAABAAEAAAAMABAAAAABAAEAAAANABAAAAABAAEAAAAOABAAAAABAAEAAAAPABAAAAABAAEAAAAQABAAAAABAAEAAAARABAAAAABAAEAAAASABAAAAABAAEAAAATABAAAAABAAEAAAAUABAAAAABAAEAAAAVABAAAAABAAEAAAAWABAAAAABAAEAAAAXABAAAAABAAEAAAAYABAAAAABAAEAAAAZABAAAAABAAEAAAAaABAAAAABAAEAAAAbABAAAAABAAEAAAAcABAAAAABAAEAAAAdABAAAAABAAEAAAAAAA8AAAABAAEAAAABAA8AAAABAAEAAAACAA8AAAABAAEAAAADAA8AAAABAAEAAAAEAA8AAAABAAEAAAAFAA8AAAABAAEAAAAGAA8AAAABAAEAAAAHAA8AAAABAAEAAAAIAA8AAAABAAEAAAAJAA8AAAABAAEAAAAKAA8AAAABAAEAAAALAA8AAAABAAEAAAAMAA8AAAABAAEAAAANAA8AAAABAAEAAAAOAA8AAAABAAEAAAAPAA8AAAABAAEAAAAQAA8AAAABAAEAAAARAA8AAAABAAEAAAASAA8AAAABAAEAAAATAA8AAAABAAEAAAAUAA8AAAABAAEAAAAVAA8AAAABAAEAAAAWAA8AAAABAAEAAAAXAA8AAAABAAEAAAAYAA8AAAABAAEAAAAZAA8AAAABAAEAAAAaAA8AAAABAAEAAAAbAA8AAAABAAEAAAAcAA8AAAABAAEAAAAdAA8AAAABAAEAAAA=")
 tile_set = SubResource("TileSet_sej8t")
-
-[node name="Goal" type="Area2D" parent="." unique_id=953166207]
-position = Vector2(440, 210)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=202542202]
-shape = SubResource("RectangleShape2D_la2kg")
-
-[node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=813942548]
-position = Vector2(-1.8179417e-06, -0.49999884)
-scale = Vector2(0.06137184, 0.05595668)
-texture = ExtResource("2_ppq8r")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=178047204]
 position = Vector2(32, 220)
 
-[node name="Spike" type="Area2D" parent="." unique_id=951894975]
+[node name="Objects" type="Node2D" parent="." unique_id=1170905092]
+
+[node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_ppq8r")]
+position = Vector2(440, 210)
+
+[node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_ppq8r")]
 position = Vector2(240, 233)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike" unique_id=1069535933]
-shape = SubResource("RectangleShape2D_jxten")
-
-[node name="Sprite2D" type="Sprite2D" parent="Spike" unique_id=1679386745]
-position = Vector2(0, 0.49999988)
-scale = Vector2(0.06, 0.071428575)
-texture = ExtResource("3_k5p4w")
+[node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_k5p4w")]
+position = Vector2(240, 165)
