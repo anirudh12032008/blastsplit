@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ct8sou833e6l7" path="res://assets/bob.png" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b7ah2rwhufwoo" path="res://player.gd" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(480, 32)
@@ -63,3 +64,10 @@ shape = SubResource("RectangleShape2D_h2yge")
 position = Vector2(-1.5, 3.8146973e-06)
 scale = Vector2(0.037, 0.03199999)
 texture = ExtResource("2_0xm2m")
+
+[node name="Gun" type="Node2D" parent="Player" unique_id=951449525]
+
+[node name="GunSprite" type="Sprite2D" parent="Player/Gun" unique_id=41706442]
+position = Vector2(10, 3)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("5_lquwl")

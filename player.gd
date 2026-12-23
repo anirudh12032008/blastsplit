@@ -11,14 +11,24 @@ var ct_max=0.1
 var jb = 0
 var jb_max = 0.1
 
-
+var has_shell = true
+var blast_force = 390
+var hitstop = 0
+@onready var gun = $Gun
 
 
 func _physics_process(delta: float) -> void:
+	if hitstop>0:
+		hitstop -= delta
+		return
+		
+	var aim = get_global_mouse_position()
+	gun.look_at(aim)
 	
 	
 	if is_on_floor_only():
 		ct = ct_max
+		has_shell = true
 	else:
 		ct = max(ct-delta, 0.0)
 		velocity.y += g * delta
@@ -38,11 +48,26 @@ func _physics_process(delta: float) -> void:
 		
 	var x = Input.get_axis("move_left", "move_right")
 	if x != 0:
-		velocity.x = x * speed
+		if abs(velocity.x) < speed or sign(velocity.x) != x:
+			velocity.x = x * speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+#		now i'll add some coooooll physicsss
+		var fric =  speed * (12 if is_on_floor() else 1.5)
+		velocity.x = move_toward(velocity.x, 0, fric * delta)
 		
 		
+		
+		
+		
+	
+	if Input.is_action_just_pressed("shoot") and has_shell:
+		var d = (aim - global_position).normalized()
+		if d == Vector2.ZERO:
+			d = Vector2.DOWN
+		velocity = -d *blast_force
+		has_shell = false
+		ct = 0
+		hitstop = 0.04
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		
