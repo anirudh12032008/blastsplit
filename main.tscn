@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ct8sou833e6l7" path="res://assets/bob.png" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b7ah2rwhufwoo" path="res://player.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(480, 32)
@@ -11,6 +12,33 @@ size = Vector2(480, 32)
 size = Vector2(16, 24)
 
 [node name="Main" type="Node2D" unique_id=634718133]
+
+[node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
+
+[node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990]
+position = Vector2(16, 214)
+scale = Vector2(0.061, 0.061)
+texture_normal = ExtResource("4_1bvp3")
+passby_press = true
+action = "move_left"
+visibility_mode = 1
+
+[node name="BtnRight" type="TouchScreenButton" parent="MobileUI" unique_id=93576929]
+position = Vector2(104.00001, 260)
+rotation = 3.1415927
+scale = Vector2(0.061, 0.061)
+texture_normal = ExtResource("4_1bvp3")
+passby_press = true
+action = "move_right"
+visibility_mode = 1
+
+[node name="BtnJump" type="TouchScreenButton" parent="MobileUI" unique_id=1510216245]
+position = Vector2(428, 214)
+rotation = 1.5707964
+scale = Vector2(0.061, 0.061)
+texture_normal = ExtResource("4_1bvp3")
+action = "jump"
+visibility_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
 
