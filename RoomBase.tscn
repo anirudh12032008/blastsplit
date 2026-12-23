@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cwullkto5g8pq"]
 
+[ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://room_base.gd" id="1_ppq8r"]
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="1_uswno"]
 [ext_resource type="Texture2D" uid="uid://o0tsajps0dqn" path="res://assets/images (1).png" id="2_ppq8r"]
 [ext_resource type="Texture2D" uid="uid://b8u5epjhr1b1j" path="res://assets/spike.png" id="3_k5p4w"]
@@ -145,6 +146,7 @@ size = Vector2(20, 28)
 size = Vector2(16, 10)
 
 [node name="RoomBase" type="Node2D" unique_id=1877203312]
+script = ExtResource("1_ppq8r")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
 position = Vector2(-1, 0)
