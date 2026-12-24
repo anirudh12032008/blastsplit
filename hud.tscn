@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://rwvrluywagc1"]
+
+[ext_resource type="Script" uid="uid://bwmy2bedq8auh" path="res://hud.gd" id="1_37p78"]
+
+[node name="Hud" type="CanvasLayer" unique_id=982334115]
+script = ExtResource("1_37p78")
+
+[node name="Timer" type="Label" parent="." unique_id=1674407176]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 27.0
+
+[node name="Info" type="Label" parent="." unique_id=1430625572]
+offset_left = 180.0
+offset_top = 4.0
+offset_right = 220.0
+offset_bottom = 27.0
+
+[node name="Best" type="Label" parent="." unique_id=1344339336]
+offset_left = 350.0
+offset_top = 4.0
+offset_right = 390.0
+offset_bottom = 27.0

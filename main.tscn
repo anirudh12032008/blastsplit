@@ -25,7 +25,6 @@ scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_left"
-visibility_mode = 1
 
 [node name="BtnRight" type="TouchScreenButton" parent="MobileUI" unique_id=93576929]
 position = Vector2(104.00001, 260)
@@ -34,7 +33,6 @@ scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_right"
-visibility_mode = 1
 
 [node name="BtnJump" type="TouchScreenButton" parent="MobileUI" unique_id=1510216245]
 position = Vector2(428, 214)
@@ -42,7 +40,6 @@ rotation = 1.5707964
 scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 action = "jump"
-visibility_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
 
