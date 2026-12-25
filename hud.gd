@@ -21,4 +21,7 @@ func _process(delta: float) -> void:
 func reset_timer():
 	t = 0
 	run = true
+
+func stop_timer():
+	run = false
 	
