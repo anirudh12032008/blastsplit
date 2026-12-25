@@ -10,6 +10,8 @@ var ct = 0
 var ct_max=0.1
 var jb = 0
 var jb_max = 0.1
+var bb = 0
+var bb_max = 0.12
 
 var has_shell = true
 var blast_force = 390
@@ -38,6 +40,11 @@ func _physics_process(delta: float) -> void:
 	else: 
 		jb = max(jb-delta, 0)
 	
+	if Input.is_action_just_pressed("shoot"):
+		bb = bb_max
+	else:
+		bb = max(bb-delta, 0)
+	
 	if jb > 0 and ct > 0:
 		velocity.y = jp
 		jb = 0
@@ -60,13 +67,14 @@ func _physics_process(delta: float) -> void:
 		
 		
 	
-	if Input.is_action_just_pressed("shoot") and has_shell:
+	if bb>0 and has_shell:
 		var d = (aim - global_position).normalized()
 		if d == Vector2.ZERO:
 			d = Vector2.DOWN
 		velocity = -d *blast_force
 		has_shell = false
 		ct = 0
+		bb = 0
 		hitstop = 0.04
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
