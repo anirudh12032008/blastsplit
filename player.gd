@@ -16,6 +16,9 @@ var bb_max = 0.12
 var has_shell = true
 var blast_force = 390
 var hitstop = 0
+var max_shells = 2
+var shells = 2
+
 @onready var gun = $Gun
 
 
@@ -30,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor():
 		ct = ct_max
-		has_shell = true
+		shells = max_shells
 	else:
 		ct = max(ct-delta, 0.0)
 		velocity.y += g * delta
@@ -67,15 +70,16 @@ func _physics_process(delta: float) -> void:
 		
 		
 	
-	if bb>0 and has_shell:
+	if bb>0 and shells>0:
 		var d = (aim - global_position).normalized()
 		if d == Vector2.ZERO:
 			d = Vector2.DOWN
 		velocity = -d *blast_force
-		has_shell = false
+		shells -= 1
 		ct = 0
 		bb = 0
 		hitstop = 0.04
+	has_shell = shells >0
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		
