@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cr3i8dnphfkwm"]
 
-[ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bl71pkk1bv36l" path="res://main.gd" id="1_kek77"]
 [ext_resource type="Texture2D" uid="uid://ct8sou833e6l7" path="res://assets/bob.png" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b7ah2rwhufwoo" path="res://player.gd" id="2_h2yge"]
@@ -9,9 +8,6 @@
 [ext_resource type="Script" uid="uid://cpsf22kanrhje" path="res://canvas_layer.gd" id="6_272bh"]
 [ext_resource type="FontFile" uid="uid://dm1ug3plcff3t" path="res://assets/PressStart2P-Regular.ttf" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(480, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(16, 24)
@@ -45,17 +41,6 @@ texture_normal = ExtResource("4_1bvp3")
 action = "jump"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
-
-[node name="Floor" type="StaticBody2D" parent="." unique_id=199805747]
-visible = false
-position = Vector2(240, 254)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=849506115]
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1961718293]
-scale = Vector2(3.75, 0.25)
-texture = ExtResource("1_ig7tw")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=503462780]
 position = Vector2(60, 200)

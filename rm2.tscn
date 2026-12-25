@@ -157,7 +157,7 @@ position = Vector2(32, 220)
 position = Vector2(440, 210)
 
 [node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_10tte")]
-position = Vector2(240, 233)
+position = Vector2(301, 233)
 
 [node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_3kggk")]
 position = Vector2(240, 165)

@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	gun.look_at(aim)
 	
 	
-	if is_on_floor_only():
+	if is_on_floor():
 		ct = ct_max
 		has_shell = true
 	else:
@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = x * speed
 	else:
 #		now i'll add some coooooll physicsss
-		var fric =  speed * (12 if is_on_floor() else 1.5)
+		var fric =  speed * (12.0 if is_on_floor() else 1.5)
 		velocity.x = move_toward(velocity.x, 0, fric * delta)
 		
 		

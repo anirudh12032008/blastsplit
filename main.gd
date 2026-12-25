@@ -8,15 +8,23 @@ var rooms = [
 @onready var player =$Player
 @onready var hud=$Hud
 var cur_rm:Node = null
-
+var busy = false
 func _ready() -> void:
 	load_rm(GS.rm)
 
 
 func load_rm(i:int):
-	GS.rm = i * rooms.size()
+	busy = true
+	GS.rm = i % rooms.size()
 	if cur_rm != null:
+		if cur_rm.win.is_connected(_win):
+			cur_rm.win.disconnect(_win)
+		if cur_rm.die.is_connected(_die):
+			cur_rm.die.disconnect(_die)
+		cur_rm.process_mode = Node.PROCESS_MODE_DISABLED
+		holder.remove_child(cur_rm)
 		cur_rm.queue_free()
+		cur_rm = null
 		
 	cur_rm = rooms[GS.rm].instantiate()
 	holder.add_child(cur_rm)
@@ -26,6 +34,9 @@ func load_rm(i:int):
 	reset_player()
 	
 	hud.reset_timer()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	busy = false
 	
 func reset_player():
 	if cur_rm.has_node("Spawn"):
@@ -37,12 +48,26 @@ func reset_player():
 		
 		
 func _win():
+	if busy:
+		return
+	busy = true
+	print("Win in room ", GS.rm)
 	hud.stop_timer()
 	GS.save_best(GS.rm,hud.t)
-	load_rm(GS.rm + 1)
+#	idk why this is not working its giving a error so i am using something else claude told me this
+
+	#load_rm(GS.rm + 1)
+	call_deferred("load_rm",GS.rm + 1)
 	
 	
 func _die():
+	if busy: return
+	busy = true
+	print("die in room ", GS.rm)
+
 	GS.deaths += 1
-	load_rm(GS.rm)
+	print("Deaths in room ", GS.deaths)
+
+	#load_rm(GS.rm)
+	call_deferred("load_rm", GS.rm)
 	
