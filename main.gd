@@ -43,7 +43,7 @@ func reset_player():
 		player.global_position= cur_rm.get_node("Spawn").global_position
 	player.velocity = Vector2.ZERO
 	if "shells" in player and "max_shells" in player:
-		player.shell = player.max_shells
+		player.shells = player.max_shells
 	
 	if "has_shell" in player:
 		player.has_shell= true

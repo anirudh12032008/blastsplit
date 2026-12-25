@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://goal.tscn" id="3_wh3lx"]
 [ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://spike.tscn" id="4_8g1q8"]
 [ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://orb.tscn" id="5_cl04q"]
+[ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://crate.tscn" id="6_8wbkx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
 texture = ExtResource("2_8wbkx")
@@ -161,3 +162,12 @@ position = Vector2(240, 233)
 
 [node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_cl04q")]
 position = Vector2(240, 165)
+
+[node name="Crate" parent="Objects" unique_id=719220359 instance=ExtResource("6_8wbkx")]
+position = Vector2(140, 232)
+
+[node name="Crate2" parent="Objects" unique_id=44047847 instance=ExtResource("6_8wbkx")]
+position = Vector2(156, 232)
+
+[node name="Crate3" parent="Objects" unique_id=1453703126 instance=ExtResource("6_8wbkx")]
+position = Vector2(172, 232)

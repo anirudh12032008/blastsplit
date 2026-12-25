@@ -79,6 +79,9 @@ func _physics_process(delta: float) -> void:
 		ct = 0
 		bb = 0
 		hitstop = 0.04
+		for crate in get_tree().get_nodes_in_group("crates"):
+			if crate.has_method("blast"):
+				crate.blast(global_position)
 	has_shell = shells >0
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
