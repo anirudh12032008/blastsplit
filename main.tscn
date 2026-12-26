@@ -65,6 +65,7 @@ texture = ExtResource("5_lquwl")
 script = ExtResource("6_272bh")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1312430893]
+visible = false
 offset_left = 8.0
 offset_top = 6.0
 offset_right = 48.0

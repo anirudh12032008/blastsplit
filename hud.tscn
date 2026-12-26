@@ -6,29 +6,48 @@
 [node name="Hud" type="CanvasLayer" unique_id=982334115]
 script = ExtResource("1_37p78")
 
-[node name="Timer" type="Label" parent="." unique_id=1674407176]
-offset_left = 9.0
-offset_top = 36.0
-offset_right = 89.0
-offset_bottom = 59.0
-theme_override_fonts/font = ExtResource("2_64ctp")
-theme_override_font_sizes/font_size = 12
-text = "TIMER"
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2025950713]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -2.0
+offset_right = 2.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
 
-[node name="Info" type="Label" parent="." unique_id=1430625572]
-offset_left = 180.0
-offset_top = 33.0
-offset_right = 244.0
-offset_bottom = 56.0
-theme_override_fonts/font = ExtResource("2_64ctp")
-theme_override_font_sizes/font_size = 12
-text = "INFO"
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1663618568]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
 
-[node name="Best" type="Label" parent="." unique_id=1344339336]
-offset_left = 349.0
-offset_top = 29.0
-offset_right = 413.0
-offset_bottom = 52.0
+[node name="Timer" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1674407176]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("2_64ctp")
-theme_override_font_sizes/font_size = 12
-text = "BEST"
+theme_override_font_sizes/font_size = 10
+text = "00.0s"
+
+[node name="Shells" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1430625572]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 10
+text = "Shells: 2/2"
+
+[node name="Deaths" type="Label" parent="MarginContainer/HBoxContainer" unique_id=529968703]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 10
+text = "Deaths: 0"
+
+[node name="Best" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1344339336]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 10
+text = "Best: 00.0s"
+
+[node name="Room" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1020422792]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 10
+text = "Room: "
