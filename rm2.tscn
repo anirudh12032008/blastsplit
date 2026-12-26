@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_j4pip"]
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_cpmdo"]
-[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://goal.tscn" id="3_x57cf"]
-[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://spike.tscn" id="4_10tte"]
-[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://orb.tscn" id="5_3kggk"]
+[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_x57cf"]
+[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_10tte"]
+[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="5_3kggk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
 texture = ExtResource("2_cpmdo")
