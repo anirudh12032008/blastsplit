@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dx3l8kh1dc302"]
+
+[ext_resource type="Script" uid="uid://dilmksl3444aq" path="res://bounce.gd" id="1_6do1r"]
+[ext_resource type="Texture2D" uid="uid://dmml58t4cwhxu" path="res://assets/a443f9a6f7f0890.png" id="2_bklnn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7ek"]
+size = Vector2(16, 6)
+
+[node name="BouncePad" type="Area2D" unique_id=404091524]
+script = ExtResource("1_6do1r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=156976933]
+position = Vector2(0.01, -0.4999997)
+scale = Vector2(0.026562504, 0.06999999)
+texture = ExtResource("2_bklnn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2129773196]
+shape = SubResource("RectangleShape2D_ug7ek")

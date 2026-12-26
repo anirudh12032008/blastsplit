@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c7ubwq77q1lob"]
+
+[ext_resource type="Texture2D" uid="uid://bfex58kx0c1nc" path="res://assets/23_platform_wood_single.png" id="1_61bdr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pw6l6"]
+size = Vector2(16, 6)
+
+[node name="oneway" type="StaticBody2D" unique_id=718387221]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2042773282]
+position = Vector2(0, 1)
+scale = Vector2(1, 0.75)
+texture = ExtResource("1_61bdr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1892462364]
+shape = SubResource("RectangleShape2D_pw6l6")
+one_way_collision = true
+one_way_collision_margin = 3.0

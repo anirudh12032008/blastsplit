@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://spike.tscn" id="4_8g1q8"]
 [ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://orb.tscn" id="5_cl04q"]
 [ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://crate.tscn" id="6_8wbkx"]
+[ext_resource type="PackedScene" uid="uid://dx3l8kh1dc302" path="res://bounce.tscn" id="7_wh3lx"]
+[ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://oneway.tscn" id="8_8g1q8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
 texture = ExtResource("2_8wbkx")
@@ -171,3 +173,9 @@ position = Vector2(156, 232)
 
 [node name="Crate3" parent="Objects" unique_id=1453703126 instance=ExtResource("6_8wbkx")]
 position = Vector2(172, 232)
+
+[node name="BouncePad" parent="Objects" unique_id=404091524 instance=ExtResource("7_wh3lx")]
+position = Vector2(340, 237)
+
+[node name="oneway" parent="Objects" unique_id=718387221 instance=ExtResource("8_8g1q8")]
+position = Vector2(151.83, 181.3)
