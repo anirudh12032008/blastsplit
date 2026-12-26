@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://m7ljjfbcaw7j"]
+
+[node name="Journey" type="Node2D" unique_id=2006338691]
+
+[node name="D1" type="Label" parent="." unique_id=614540929]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="D2" type="Label" parent="." unique_id=1464861838]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="D3" type="Label" parent="." unique_id=1074162868]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "## Recoil polish, crates, one way ledgers, lasers 
+okay so today was a whole ride day loll :sob: first i locked in on the 2 shell recoil loop to have like more shells then i built some 16x16 breakable crate ( might wanna add a animation later) learned about groups in godot for creating it though and yeah i spent a few minutes trying to figure out why they were not breaking and foolish me i it was 'blast' vs '_blast' lmaooo godot never disappoints me then i added bounce pad ( cool shi ik ) then one way platform ( would make levels way interesting ngl) then some crumbling blocks and literally used trig for the first time in my life for cos phase and sin phase, and godot kept shouting me for a else if type bug when i just missed a ')':sobbbb: lowkey hyped its actually feeling like a real game now though "
