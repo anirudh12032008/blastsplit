@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://cr157tj0e754u"]
 
-[ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_j4pip"]
-[ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_cpmdo"]
-[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_x57cf"]
-[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_10tte"]
-[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="5_3kggk"]
+[ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_4eyr6"]
+[ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_2tfqt"]
+[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_l06on"]
+[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_yt8s5"]
+[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="5_0yxfv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
-texture = ExtResource("2_cpmdo")
+texture = ExtResource("2_2tfqt")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -141,7 +141,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_sej8t")
 
 [node name="rm" type="Node2D" unique_id=1877203312]
-script = ExtResource("1_j4pip")
+script = ExtResource("1_4eyr6")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
 position = Vector2(-1, 0)
@@ -153,11 +153,14 @@ position = Vector2(32, 220)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1170905092]
 
-[node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_x57cf")]
+[node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_l06on")]
 position = Vector2(440, 226)
 
-[node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_10tte")]
+[node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_yt8s5")]
 position = Vector2(301, 233)
 
-[node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_3kggk")]
+[node name="Spike2" parent="Objects" unique_id=1281396514 instance=ExtResource("4_yt8s5")]
+position = Vector2(164, 233)
+
+[node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_0yxfv")]
 position = Vector2(240, 165)

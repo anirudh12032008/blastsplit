@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_8lru8"]
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_0i3um"]
+[ext_resource type="PackedScene" uid="uid://c0sbskyf2fxto" path="res://Objects/crumble.tscn" id="3_hocpd"]
 [ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_vyhoc"]
 [ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_1m7by"]
 [ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="5_hocpd"]
 [ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://Objects/crate.tscn" id="6_0i3um"]
 [ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://Objects/oneway.tscn" id="7_vyhoc"]
 [ext_resource type="PackedScene" uid="uid://chdweiyoggg6m" path="res://Objects/laser.tscn" id="8_1m7by"]
+[ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="10_7vm5k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
 texture = ExtResource("2_0i3um")
@@ -147,7 +149,6 @@ sources/0 = SubResource("TileSetAtlasSource_sej8t")
 script = ExtResource("1_8lru8")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
-position = Vector2(-1, 0)
 tile_map_data = PackedByteArray("AAAAABAAAAABAAEAAAABABAAAAABAAEAAAACABAAAAABAAEAAAADABAAAAABAAEAAAAEABAAAAABAAEAAAAFABAAAAABAAEAAAAGABAAAAABAAEAAAAHABAAAAABAAEAAAAIABAAAAABAAEAAAAJABAAAAABAAEAAAAKABAAAAABAAEAAAALABAAAAABAAEAAAAMABAAAAABAAEAAAANABAAAAABAAEAAAAOABAAAAABAAEAAAAPABAAAAABAAEAAAAQABAAAAABAAEAAAARABAAAAABAAEAAAASABAAAAABAAEAAAATABAAAAABAAEAAAAUABAAAAABAAEAAAAVABAAAAABAAEAAAAWABAAAAABAAEAAAAXABAAAAABAAEAAAAYABAAAAABAAEAAAAZABAAAAABAAEAAAAaABAAAAABAAEAAAAbABAAAAABAAEAAAAcABAAAAABAAEAAAAdABAAAAABAAEAAAAAAA8AAAABAAEAAAABAA8AAAABAAEAAAACAA8AAAABAAEAAAADAA8AAAABAAEAAAAEAA8AAAABAAEAAAAFAA8AAAABAAEAAAAGAA8AAAABAAEAAAAHAA8AAAABAAEAAAAIAA8AAAABAAEAAAAJAA8AAAABAAEAAAAKAA8AAAABAAEAAAALAA8AAAABAAEAAAAMAA8AAAABAAEAAAANAA8AAAABAAEAAAAOAA8AAAABAAEAAAAPAA8AAAABAAEAAAAQAA8AAAABAAEAAAARAA8AAAABAAEAAAASAA8AAAABAAEAAAATAA8AAAABAAEAAAAUAA8AAAABAAEAAAAVAA8AAAABAAEAAAAWAA8AAAABAAEAAAAXAA8AAAABAAEAAAAYAA8AAAABAAEAAAAZAA8AAAABAAEAAAAaAA8AAAABAAEAAAAbAA8AAAABAAEAAAAcAA8AAAABAAEAAAAdAA8AAAABAAEAAAD//xAAAAABAAEAAAD//w8AAAABAAEAAAD//w4AAAABAAEAAAD//w0AAAABAAEAAAD//wwAAAABAAEAAAD//wsAAAABAAEAAAD//woAAAABAAEAAAD//wkAAAABAAEAAAD//wgAAAABAAEAAAD//wcAAAABAAEAAAD//wYAAAABAAEAAAD//wUAAAABAAEAAAD//wQAAAABAAEAAAD//wMAAAABAAEAAAD//wIAAAABAAEAAAD//wEAAAABAAEAAAD//wAAAAABAAEAAAD/////AAABAAEAAAAAAP//AAABAAEAAAABAP//AAABAAEAAAACAP//AAABAAEAAAADAP//AAABAAEAAAAEAP//AAABAAEAAAAHAP//AAABAAEAAAAGAP//AAABAAEAAAAFAP//AAABAAEAAAAIAP//AAABAAEAAAAJAP//AAABAAEAAAAKAP//AAABAAEAAAALAP//AAABAAEAAAAMAP//AAABAAEAAAANAP//AAABAAEAAAAOAP//AAABAAEAAAAPAP//AAABAAEAAAAQAP//AAABAAEAAAARAP//AAABAAEAAAASAP//AAABAAEAAAATAP//AAABAAEAAAAUAP//AAABAAEAAAAVAP//AAABAAEAAAAWAP//AAABAAEAAAAXAP//AAABAAEAAAAYAP//AAABAAEAAAAZAP//AAABAAEAAAAaAP//AAABAAEAAAAbAP//AAABAAEAAAAcAP//AAABAAEAAAAdAP//AAABAAEAAAAeAP//AAABAAEAAAAeABAAAAABAAEAAAAeAA8AAAABAAEAAAAeAA4AAAABAAEAAAAeAA0AAAABAAEAAAAeAAwAAAABAAEAAAAeAAsAAAABAAEAAAAeAAoAAAABAAEAAAAeAAkAAAABAAEAAAAeAAgAAAABAAEAAAAeAAcAAAABAAEAAAAeAAYAAAABAAEAAAAeAAUAAAABAAEAAAAeAAQAAAABAAEAAAAeAAMAAAABAAEAAAAeAAIAAAABAAEAAAAeAAEAAAABAAEAAAAeAAAAAAABAAEAAAA=")
 tile_set = SubResource("TileSet_sej8t")
 
@@ -155,15 +156,31 @@ tile_set = SubResource("TileSet_sej8t")
 position = Vector2(32, 220)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1170905092]
+position = Vector2(2, 0)
+
+[node name="Crumble" parent="Objects" unique_id=1110180331 instance=ExtResource("3_hocpd")]
+position = Vector2(256, 144)
 
 [node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_vyhoc")]
-position = Vector2(469, 181)
+position = Vector2(469, 53)
 
 [node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_1m7by")]
 position = Vector2(310, 235)
 
+[node name="Spike2" parent="Objects" unique_id=1880557251 instance=ExtResource("4_1m7by")]
+position = Vector2(294, 235)
+
+[node name="Spike3" parent="Objects" unique_id=34000629 instance=ExtResource("4_1m7by")]
+position = Vector2(278, 235)
+
+[node name="Spike4" parent="Objects" unique_id=176541560 instance=ExtResource("4_1m7by")]
+position = Vector2(262, 235)
+
+[node name="Spike5" parent="Objects" unique_id=189971059 instance=ExtResource("4_1m7by")]
+position = Vector2(246, 235)
+
 [node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_hocpd")]
-position = Vector2(240, 165)
+position = Vector2(240, 69)
 
 [node name="Crate" parent="Objects" unique_id=719220359 instance=ExtResource("6_0i3um")]
 position = Vector2(438, 232)
@@ -207,18 +224,6 @@ position = Vector2(342, 232)
 [node name="Crate11" parent="Objects" unique_id=1129886510 instance=ExtResource("6_0i3um")]
 position = Vector2(326, 232)
 
-[node name="Crate12" parent="Objects" unique_id=877843695 instance=ExtResource("6_0i3um")]
-position = Vector2(294, 232)
-
-[node name="Crate13" parent="Objects" unique_id=2131716555 instance=ExtResource("6_0i3um")]
-position = Vector2(278, 232)
-
-[node name="Crate14" parent="Objects" unique_id=1415070019 instance=ExtResource("6_0i3um")]
-position = Vector2(262, 232)
-
-[node name="Crate15" parent="Objects" unique_id=1748255871 instance=ExtResource("6_0i3um")]
-position = Vector2(246, 232)
-
 [node name="Crate16" parent="Objects" unique_id=1934474049 instance=ExtResource("6_0i3um")]
 position = Vector2(230, 232)
 
@@ -240,6 +245,9 @@ position = Vector2(150, 232)
 [node name="Crate28" parent="Objects" unique_id=879639621 instance=ExtResource("6_0i3um")]
 position = Vector2(134, 232)
 
+[node name="Crate29" parent="Objects" unique_id=1615035264 instance=ExtResource("6_0i3um")]
+position = Vector2(118, 232)
+
 [node name="Crate2" parent="Objects" unique_id=1170669752 instance=ExtResource("6_0i3um")]
 position = Vector2(438, 216)
 
@@ -258,6 +266,27 @@ position = Vector2(196, 180)
 [node name="oneway5" parent="Objects" unique_id=1387802704 instance=ExtResource("7_vyhoc")]
 position = Vector2(212, 180)
 
+[node name="oneway6" parent="Objects" unique_id=1080333178 instance=ExtResource("7_vyhoc")]
+position = Vector2(374, 132)
+
+[node name="oneway10" parent="Objects" unique_id=1353765215 instance=ExtResource("7_vyhoc")]
+position = Vector2(470, 68)
+
+[node name="oneway11" parent="Objects" unique_id=596135331 instance=ExtResource("7_vyhoc")]
+position = Vector2(438, 68)
+
+[node name="oneway12" parent="Objects" unique_id=2062031653 instance=ExtResource("7_vyhoc")]
+position = Vector2(454, 68)
+
+[node name="oneway7" parent="Objects" unique_id=826787467 instance=ExtResource("7_vyhoc")]
+position = Vector2(326, 132)
+
+[node name="oneway8" parent="Objects" unique_id=190887168 instance=ExtResource("7_vyhoc")]
+position = Vector2(342, 132)
+
+[node name="oneway9" parent="Objects" unique_id=2057509326 instance=ExtResource("7_vyhoc")]
+position = Vector2(358, 132)
+
 [node name="oneway2" parent="Objects" unique_id=1017705085 instance=ExtResource("7_vyhoc")]
 position = Vector2(164, 180)
 
@@ -268,3 +297,5 @@ position = Vector2(148, 180)
 position = Vector2(328, 196)
 moving = true
 pulse = true
+
+[node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("10_7vm5k")]
