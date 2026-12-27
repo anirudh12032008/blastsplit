@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://2jllckdosddg"]
 
 [ext_resource type="Texture2D" uid="uid://chifpk0wl1gea" path="res://assets/4e19e45a13e0cee1b03e5a15a8338f5f.jpg" id="1_tt30a"]
+[ext_resource type="FontFile" uid="uid://dm1ug3plcff3t" path="res://assets/PressStart2P-Regular.ttf" id="2_1ey7h"]
+[ext_resource type="Theme" uid="uid://dipx8nmplwu0m" path="res://assets/default2.tres" id="3_o1ld7"]
 
 [node name="Home" type="Control" unique_id=728443553]
 layout_mode = 3
@@ -22,25 +24,61 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.11372549, 0.11372549, 0.11372549, 0.3764706)
+color = Color(0.11372549, 0.11372549, 0.11372549, 0.47058824)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=449622770]
+[node name="MainMenu" type="VBoxContainer" parent="." unique_id=449622770]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 42.0
+offset_right = -140.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=587729811]
+[node name="Title" type="Label" parent="MainMenu" unique_id=587729811]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1ey7h")
+theme_override_font_sizes/font_size = 25
+text = "BLASTSPLIT"
+horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=512952672]
+[node name="CurrRoom" type="Label" parent="MainMenu" unique_id=512952672]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1ey7h")
+theme_override_font_sizes/font_size = 12
+text = "Current Room: 1"
+horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=831914704]
+[node name="PlayBtn" type="Button" parent="MainMenu" unique_id=831914704]
+custom_minimum_size = Vector2(140, 30)
 layout_mode = 2
+theme = ExtResource("3_o1ld7")
+theme_override_fonts/font = ExtResource("2_1ey7h")
 text = "PLAY"
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=2014684562]
+[node name="LevelsBtn" type="Button" parent="MainMenu" unique_id=2014684562]
+custom_minimum_size = Vector2(140, 30)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1ey7h")
+text = "LEVELS"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu" unique_id=484445801]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HelpBtn" type="Button" parent="MainMenu/HBoxContainer" unique_id=2099195051]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1ey7h")
+text = "Help"
+
+[node name="SettingsBtn" type="Button" parent="MainMenu/HBoxContainer" unique_id=8449424]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1ey7h")
+text = "Settings"
