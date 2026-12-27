@@ -153,13 +153,16 @@ tile_map_data = PackedByteArray("AAAAABAAAAABAAEAAAABABAAAAABAAEAAAACABAAAAABAAE
 tile_set = SubResource("TileSet_sej8t")
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=178047204]
-position = Vector2(32, 220)
+position = Vector2(32, 204)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1170905092]
 position = Vector2(2, 0)
 
 [node name="Crumble" parent="Objects" unique_id=1110180331 instance=ExtResource("3_hocpd")]
 position = Vector2(256, 144)
+
+[node name="Crumble2" parent="Objects" unique_id=498224208 instance=ExtResource("3_hocpd")]
+position = Vector2(272, 144)
 
 [node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_vyhoc")]
 position = Vector2(469, 53)
@@ -247,6 +250,27 @@ position = Vector2(134, 232)
 
 [node name="Crate29" parent="Objects" unique_id=1615035264 instance=ExtResource("6_0i3um")]
 position = Vector2(118, 232)
+
+[node name="Crate30" parent="Objects" unique_id=418847263 instance=ExtResource("6_0i3um")]
+position = Vector2(102, 232)
+
+[node name="Crate31" parent="Objects" unique_id=1384749569 instance=ExtResource("6_0i3um")]
+position = Vector2(86, 232)
+
+[node name="Crate32" parent="Objects" unique_id=1259506714 instance=ExtResource("6_0i3um")]
+position = Vector2(70, 232)
+
+[node name="Crate33" parent="Objects" unique_id=153634454 instance=ExtResource("6_0i3um")]
+position = Vector2(54, 232)
+
+[node name="Crate34" parent="Objects" unique_id=886167336 instance=ExtResource("6_0i3um")]
+position = Vector2(38, 232)
+
+[node name="Crate35" parent="Objects" unique_id=107689638 instance=ExtResource("6_0i3um")]
+position = Vector2(22, 232)
+
+[node name="Crate36" parent="Objects" unique_id=1271524664 instance=ExtResource("6_0i3um")]
+position = Vector2(6, 232)
 
 [node name="Crate2" parent="Objects" unique_id=1170669752 instance=ExtResource("6_0i3um")]
 position = Vector2(438, 216)

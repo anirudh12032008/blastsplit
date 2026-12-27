@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://2jllckdosddg"]
+
+[ext_resource type="Texture2D" uid="uid://chifpk0wl1gea" path="res://assets/4e19e45a13e0cee1b03e5a15a8338f5f.jpg" id="1_tt30a"]
+
+[node name="Home" type="Control" unique_id=728443553]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1608413656]
+scale = Vector2(0.48000008, 0.40779614)
+texture = ExtResource("1_tt30a")
+centered = false
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1089462822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11372549, 0.11372549, 0.11372549, 0.3764706)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=449622770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=587729811]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=512952672]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=831914704]
+layout_mode = 2
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=2014684562]
+layout_mode = 2
