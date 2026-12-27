@@ -34,7 +34,6 @@ func _ready() -> void:
 	closeS.pressed.connect(func(): settingsPop.visible = false)
 	sfxT.toggled.connect(_sfx)
 	musicT.toggled.connect(_music)
-	play.grab_focus()
 	
 
 	
@@ -50,6 +49,7 @@ func _play():
 func _help():
 	helpPop.visible = true
 func _levels():
+	print(GS.unlocked, GS.cleared)
 	for c in levelsGrid.get_children():
 		c.queue_free()
 	for i in range(1, GS.total + 1):
@@ -57,6 +57,7 @@ func _levels():
 		btn.custom_minimum_size = Vector2(44, 34)
 		btn.text = "%d" % i
 		var isopen = i <= GS.unlocked
+		
 		var isclear = GS.cleared.has(i)
 		if not isopen:
 			btn.disabled = true
@@ -78,15 +79,35 @@ func _levels():
 		else:
 			btn.pressed.connect(_select.bind(i))
 			if isclear:
-				pass
+				var texC = TextureRect.new()
+				texC.texture = TICK
+				texC.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				texC.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				texC.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				texC.set_anchors_preset(PRESET_BOTTOM_RIGHT)
+				texC.size = Vector2(12,12)
+				texC.anchor_left = 1.0
+				texC.anchor_top = 1.0
+				texC.anchor_right = 1.0
+				texC.anchor_bottom = 1.0
+				texC.offset_left = -14
+				texC.offset_top = -14
+				texC.offset_right = -2
+				texC.offset_bottom = -2
+				btn.add_child(texC)
 		levelsGrid.add_child(btn)
 	levelsPop.visible = true
 	
 func _settings() :
-	pass
-func _sfx() -> bool:
-	return false
-func _music() -> bool:
-	return false
+	settingsPop.visible = true
+func _sfx(on: bool) -> void:
+	GS.sfx = on
+	GS.save_cfg()
+func _music(on: bool) -> void:
+	GS.music = on
+	GS.save_cfg()
+	
 func _select(i: int):
-	pass
+	GS.rm = i - 1
+	GS.save_cfg()
+	get_tree().change_scene_to_file(MAIN)
