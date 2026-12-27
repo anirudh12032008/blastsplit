@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bl71pkk1bv36l" path="res://main.gd" id="1_kek77"]
 [ext_resource type="Texture2D" uid="uid://ct8sou833e6l7" path="res://assets/bob.png" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://b7ah2rwhufwoo" path="res://player.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://iv3ol1e5mm26" path="res://assets/shoot.png" id="3_272bh"]
 [ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
@@ -14,7 +15,6 @@ size = Vector2(16, 24)
 script = ExtResource("1_kek77")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
-visible = false
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
 position = Vector2(16, 214)
@@ -32,11 +32,18 @@ passby_press = true
 action = "move_right"
 
 [node name="BtnJump" type="TouchScreenButton" parent="MobileUI" unique_id=1510216245 groups=["Touch"]]
-position = Vector2(428, 214)
+position = Vector2(364, 213.99998)
 rotation = 1.5707964
 scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 action = "jump"
+
+[node name="BtnShoot" type="TouchScreenButton" parent="MobileUI" unique_id=2053522104 groups=["Touch"]]
+position = Vector2(444.99997, 214)
+rotation = 1.5707964
+scale = Vector2(0.022687925, 0.02263422)
+texture_normal = ExtResource("3_272bh")
+action = "shoot"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
 

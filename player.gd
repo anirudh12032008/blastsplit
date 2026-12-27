@@ -24,7 +24,7 @@ var touchcd = 0
 
 func _ready() -> void:
 	for btn in get_tree().get_nodes_in_group("Touch"):
-		if btn is TouchScreenButton:
+		if btn is TouchScreenButton and btn.name != "BtnShoot":
 			btn.pressed.connect(_on)
 			btn.released.connect(_off)
 			#print("connected touch btn")
@@ -32,7 +32,6 @@ func _ready() -> void:
 func _on():
 	touchholds += 1
 	touchcd = 0.12
-	print("btn pressed")
 func _off():
 	touchholds = max(touchholds-1, 0)
 	touchcd = 0.12
