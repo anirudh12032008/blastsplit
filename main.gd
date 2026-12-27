@@ -74,4 +74,16 @@ func _die():
 
 	#load_rm(GS.rm)
 	call_deferred("load_rm", GS.rm)
+
+
+#func _is_over_Touch(pos: Vector2)->bool:
+#	for btn in get_tree().get_nodes_in_group("Touch"):
+#		if btn is TouchScreenButton and btn.is_pressed():
+#			return true
+#		if btn is TouchScreenButton and btn.visible and btn.shape:
+#			var local = btn.to_local(pos)
+#			var rect = btn.shape.get_rect()
+#			if rect.has_point(local):
+#				return true
+#	return false
 	

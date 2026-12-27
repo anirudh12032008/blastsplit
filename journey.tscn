@@ -15,3 +15,9 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "## Recoil polish, crates, one way ledgers, lasers 
 okay so today was a whole ride day loll :sob: first i locked in on the 2 shell recoil loop to have like more shells then i built some 16x16 breakable crate ( might wanna add a animation later) learned about groups in godot for creating it though and yeah i spent a few minutes trying to figure out why they were not breaking and foolish me i it was 'blast' vs '_blast' lmaooo godot never disappoints me then i added bounce pad ( cool shi ik ) then one way platform ( would make levels way interesting ngl) then some crumbling blocks and literally used trig for the first time in my life for cos phase and sin phase, and godot kept shouting me for a else if type bug when i just missed a ')':sobbbb: lowkey hyped its actually feeling like a real game now though "
+
+[node name="D4" type="Label" parent="." unique_id=10010732]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "## HUD fixed, room 3 and minor bugs
+i started with finally fixing the ugly hud with margin and hbox containers and started building my first proper room, room3 then i started organising the tiles but it was getting annoying since i was doing it with coordinates and alot of mental maths so like -16 +16 everytime them I learned about snapping in godot and life has been alot simpler since then lol, I also added walls on the left and right side to avoid player going out of screen and then i caught that spikes are not working cause they were like hardcoded into rm.gd to let just 1 spike work lmaoooo so i added them to a new spikes group and used that this game is almost ready for first launch I am thinking of like working on menu and sounds and a bit of art and a few more rooms then ship it"

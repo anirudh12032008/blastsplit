@@ -18,11 +18,45 @@ var blast_force = 390
 var hitstop = 0
 var max_shells = 2
 var shells = 2
+var touchholds = 0
+var touchcd = 0
+
+
+func _ready() -> void:
+	for btn in get_tree().get_nodes_in_group("Touch"):
+		if btn is TouchScreenButton:
+			btn.pressed.connect(_on)
+			btn.released.connect(_off)
+			#print("connected touch btn")
+			
+func _on():
+	touchholds += 1
+	touchcd = 0.12
+	print("btn pressed")
+func _off():
+	touchholds = max(touchholds-1, 0)
+	touchcd = 0.12
 
 @onready var gun = $Gun
-
+func _is_over_Touch(pos: Vector2)->bool:
+	for btn in get_tree().get_nodes_in_group("Touch"):
+		if btn is TouchScreenButton and btn.is_pressed():
+			return true
+		if btn is TouchScreenButton and btn.visible and btn.shape:
+			var c = btn.get_viewport().get_canvas_transform().affine_inverse()
+			var cpos = c * pos
+			var local = btn.get_global_transform().affine_inverse() * cpos
+			var rect = btn.shape.get_rect()
+			if btn.shape_centered:
+				rect.position -= rect.size*0.5
+			if rect.has_point(local):
+				return true
+	return false
 
 func _physics_process(delta: float) -> void:
+	
+	
+	
 	if hitstop>0:
 		hitstop -= delta
 		return
@@ -38,13 +72,20 @@ func _physics_process(delta: float) -> void:
 		ct = max(ct-delta, 0.0)
 		velocity.y += g * delta
 		
+		
+	if touchcd>0:
+		touchcd = max(touchcd-delta, 0)
+		
 	if Input.is_action_just_pressed("jump"):
 		jb = jb_max
 	else: 
 		jb = max(jb-delta, 0)
 	
 	if Input.is_action_just_pressed("shoot"):
-		bb = bb_max
+		if touchholds>0 or touchcd >0:
+			pass
+		else:
+			bb = bb_max
 	else:
 		bb = max(bb-delta, 0)
 	

@@ -109,11 +109,12 @@ signal die
 
 @onready var spawn = $Spawn
 @onready var goal = $Objects/Goal
-@onready var spike = $Objects/Spike
 
 func _ready() -> void:
 	goal.body_entered.connect(_win)
-	spike.body_entered.connect(_die)
+	for s in get_tree().get_nodes_in_group("Spikes"):
+		if is_ancestor_of(s):
+			s.body_entered.connect(_die)
 
 func _win(b):
 	if b.name == "Player":
