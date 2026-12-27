@@ -9,11 +9,11 @@ size = Vector2(6, 56)
 [node name="LaserGate" type="Area2D" unique_id=512702319]
 script = ExtResource("1_6vqwg")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=645837261]
+shape = SubResource("RectangleShape2D_6vqwg")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1192447916]
 position = Vector2(0.2468357, -0.7483411)
 rotation = 1.5707964
 scale = Vector2(0.06788683, 0.08004453)
 texture = ExtResource("1_fn5yt")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=645837261]
-shape = SubResource("RectangleShape2D_6vqwg")
