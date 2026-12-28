@@ -57,20 +57,24 @@ func _win():
 	busy = true
 	print("Win in room ", GS.rm)
 	hud.stop_timer()
-	GS.save_best(GS.rm,hud.t)
+	if hud.t > 0.0:
+		GS.save_best(GS.rm,hud.t)
+	GS.mark_cleared(GS.rm)
+	
+	if GS.rm < rooms.size() -1:
+		
 #	idk why this is not working its giving a error so i am using something else claude told me this
 
 	#load_rm(GS.rm + 1)
-	call_deferred("load_rm",GS.rm + 1)
+		call_deferred("load_rm",GS.rm )
+	else:
+		get_tree().call_deferred("change_scene_to_file", "res://home.tscn")
 	
 	
 func _die():
 	if busy: return
 	busy = true
-	print("die in room ", GS.rm)
-
-	GS.deaths += 1
-	print("Deaths in room ", GS.deaths)
+	GS.add_death()
 
 	#load_rm(GS.rm)
 	call_deferred("load_rm", GS.rm)

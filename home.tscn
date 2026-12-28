@@ -87,6 +87,11 @@ theme = ExtResource("3_o1ld7")
 theme_override_fonts/font = ExtResource("2_1ey7h")
 text = "Settings"
 
+[node name="AboutBtn" type="Button" parent="MainMenu" unique_id=1368934621]
+layout_mode = 2
+theme = ExtResource("3_o1ld7")
+text = "About"
+
 [node name="LevelsPopup" type="PanelContainer" parent="." unique_id=1746046994]
 visible = false
 layout_mode = 1
@@ -170,6 +175,66 @@ obstacles from game :)"
 horizontal_alignment = 1
 
 [node name="CloseH" type="Button" parent="HelpPopup/VBoxContainer" unique_id=1394926124]
+layout_mode = 2
+theme = ExtResource("3_o1ld7")
+theme_override_font_sizes/font_size = 12
+text = "Close"
+
+[node name="AboutPopup" type="PanelContainer" parent="." unique_id=1731862346]
+visible = false
+custom_minimum_size = Vector2(320, 0)
+custom_maximum_size = Vector2(320, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 42.5
+offset_right = -80.0
+offset_bottom = -42.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_o1ld7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AboutPopup" unique_id=324771459]
+layout_mode = 2
+size_flags_vertical = 17
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="AboutPopup/VBoxContainer" unique_id=753687383]
+layout_mode = 2
+theme = ExtResource("3_o1ld7")
+theme_override_font_sizes/font_size = 16
+text = "About"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="AboutPopup/VBoxContainer" unique_id=1168967408]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AboutPopup/VBoxContainer/ScrollContainer" unique_id=1789081145]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_o1ld7")
+theme_override_fonts/normal_font = ExtResource("2_1ey7h")
+theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/bold_font_size = 9
+theme_override_font_sizes/bold_italics_font_size = 9
+theme_override_font_sizes/italics_font_size = 9
+theme_override_font_sizes/mono_font_size = 9
+text = "Creator: Anirudh Sahu
+github: anirudh12032008
+instagram: anirudh_sahu_12
+
+
+Credits:"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="CloseA" type="Button" parent="AboutPopup/VBoxContainer" unique_id=240258703]
 layout_mode = 2
 theme = ExtResource("3_o1ld7")
 theme_override_font_sizes/font_size = 12

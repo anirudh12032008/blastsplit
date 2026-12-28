@@ -52,7 +52,7 @@ func load_cfg():
 		for r in saved_cleared:
 			cleared.append(int(r))
 	unlocked = clampi(unlocked, 1, total)
-	rm = clampi(rm, 1, total-1)
+	rm = clampi(rm, 0, total-1)
 		
 		
 		
@@ -74,6 +74,7 @@ func set_room(room: int)-> void:
 		room = clampi(room, 1, total)	
 		if room <= unlocked:
 			rm = room -1
+			save_cfg()
 			
 		
 		

@@ -119,6 +119,7 @@ func _ready() -> void:
 func _win(b):
 	if b.name == "Player":
 		win.emit()
+	
 
 func _die(b):
 	if b.name == "Player":

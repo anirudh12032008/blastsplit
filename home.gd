@@ -15,6 +15,9 @@ const MAIN = "res://main.tscn"
 @onready var sfxT = $SettingsPopup/VBoxContainer/SfxToggle
 @onready var musicT = $SettingsPopup/VBoxContainer/MusicToggle
 @onready var closeS = $SettingsPopup/VBoxContainer/CloseS
+@onready var about = $MainMenu/AboutBtn
+@onready var closeA = $AboutPopup/VBoxContainer/CloseA
+@onready var aboutPop = $AboutPopup
 const LOCK = preload("res://assets/lock.png")
 const TICK = preload("res://assets/tick.png")
 
@@ -22,6 +25,7 @@ func _ready() -> void:
 	levelsPop.visible = false
 	helpPop.visible = false
 	settingsPop.visible = false
+	aboutPop.visible = false
 	curr_rooml.text = "Current Room: %d" % (GS.rm + 1)
 	sfxT.button_pressed = GS.sfx
 	musicT.button_pressed = GS.music
@@ -29,9 +33,11 @@ func _ready() -> void:
 	help.pressed.connect(_help)
 	settings.pressed.connect(_settings)
 	levels_btn.pressed.connect(_levels)
+	about.pressed.connect(func(): aboutPop.visible = true)
 	closeL.pressed.connect(func(): levelsPop.visible = false)
 	closeH.pressed.connect(func(): helpPop.visible = false)
 	closeS.pressed.connect(func(): settingsPop.visible = false)
+	closeA.pressed.connect(func(): aboutPop.visible = false)
 	sfxT.toggled.connect(_sfx)
 	musicT.toggled.connect(_music)
 	
