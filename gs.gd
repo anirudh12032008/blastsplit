@@ -10,6 +10,14 @@ var unlocked = 1
 var cleared = []
 var sfx = true
 var music = true
+var mPlayer: AudioStreamPlayer
+var sfxPlayers: Array[AudioStreamPlayer] = []
+
+var sfxs = {
+	"shoot": "res://assets/audio/shoot.mp3",
+	"crate": "res://assets/audio/crate.mp3",
+	"bounce": "res://assets/audio/bounce.mp3"
+}
 
 
 func _ready() -> void:
