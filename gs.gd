@@ -16,12 +16,53 @@ var sfxPlayers: Array[AudioStreamPlayer] = []
 var sfxs = {
 	"shoot": "res://assets/audio/shoot.mp3",
 	"crate": "res://assets/audio/crate.mp3",
-	"bounce": "res://assets/audio/bounce.mp3"
+	"bounce": "res://assets/audio/bounce.mp3",
+	"die": "res://assets/audio/die.mp3",
+	"win": "res://assets/audio/win.mp3",
+	"click": "res://assets/audio/click.mp3",
 }
+const MUSICFILE = "res://assets/audio/bgm.mp3"
 
+func _setup():
+	mPlayer = AudioStreamPlayer.new()
+	mPlayer.bus = &"Music"
+	mPlayer.volume_db= -10
+	add_child(mPlayer)
+	for i in range(6):
+		var p =AudioStreamPlayer.new()
+		p.bus= &"SFX"
+		add_child(p)
+		sfxPlayers.append(p)
+	if ResourceLoader.exists(MUSICFILE):
+		var stream = load(MUSICFILE)
+		if stream is AudioStreamWAV or stream is AudioStreamOggVorbis or stream is AudioStreamMP3:
+			mPlayer.stream = stream
+			mPlayer.play()
+	apply()
 
+func apply():
+	var sfxi = AudioServer.get_bus_index("SFX")
+	var musici = AudioServer.get_bus_index("Music")
+	if sfxi != -1:
+		AudioServer.set_bus_mute(sfxi, not sfx)
+	if musici != -1:
+		AudioServer.set_bus_mute(musici, not music)
+func play_audio(key: String,j=0.06,off=0):
+	if not sfx:
+		return
+	var path: String = sfxs.get(key, "")
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+	for p in sfxPlayers:
+		if not p.playing:
+			p.stream = load(path)
+			p.pitch_scale=randf_range(1.0-j,1+j)
+			p.volume_db = off
+			p.play()
+			return
 func _ready() -> void:
 	load_cfg()
+	_setup()
 	
 func save_best(i: int, t:float):
 	if not best.has(i) or t<best[i]:

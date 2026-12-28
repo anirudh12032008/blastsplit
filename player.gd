@@ -84,6 +84,8 @@ func _physics_process(delta: float) -> void:
 		if touchholds>0 or touchcd >0:
 			pass
 		else:
+			GS.play_audio("shoot", 0.08)
+			
 			bb = bb_max
 	else:
 		bb = max(bb-delta, 0)

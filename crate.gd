@@ -17,6 +17,8 @@ func blast(org: Vector2) -> bool:
 		broken = true
 		sp.set_deferred("disabled", true)
 		visible = false
+		GS.play_audio("crate", 0.1)
+		
 		return true
 	return false
 		

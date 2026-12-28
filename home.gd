@@ -108,9 +108,13 @@ func _settings() :
 	settingsPop.visible = true
 func _sfx(on: bool) -> void:
 	GS.sfx = on
+	GS.apply()
+	if on:
+		GS.play_audio("click", 0.0)
 	GS.save_cfg()
 func _music(on: bool) -> void:
 	GS.music = on
+	GS.apply()
 	GS.save_cfg()
 	
 func _select(i: int):

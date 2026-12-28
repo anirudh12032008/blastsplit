@@ -9,6 +9,7 @@ func _bounce(body: Node2D)->void:
 	if body.name != "Player":
 		return
 	body.velocity.y = bounce_vel
+	GS.play_audio("bounce", 0.04)
 	if "ct" in body:
 		body.ct = body.ct_max
 		

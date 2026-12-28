@@ -57,6 +57,7 @@ func _win():
 	busy = true
 	print("Win in room ", GS.rm)
 	hud.stop_timer()
+	GS.play_audio("win", 0)
 	if hud.t > 0.0:
 		GS.save_best(GS.rm,hud.t)
 	GS.mark_cleared(GS.rm)
@@ -74,6 +75,7 @@ func _win():
 func _die():
 	if busy: return
 	busy = true
+	GS.play_audio("die", 0)
 	GS.add_death()
 
 	#load_rm(GS.rm)
