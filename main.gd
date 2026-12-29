@@ -1,10 +1,5 @@
 extends Node2D
-var rooms = [
-	preload("res://Rooms/r1.tscn"),
-	preload("res://Rooms/r2.tscn"),
-	preload("res://Rooms/rm3.tscn"),
-	preload("res://Rooms/rm4.tscn")
-]
+
 
 @onready var holder = $RoomHolder
 @onready var player =$Player
@@ -17,7 +12,7 @@ func _ready() -> void:
 
 func load_rm(i:int):
 	busy = true
-	GS.rm = i % rooms.size()
+	GS.rm = i % GS.total
 	if cur_rm != null:
 		if cur_rm.win.is_connected(_win):
 			cur_rm.win.disconnect(_win)
@@ -28,7 +23,7 @@ func load_rm(i:int):
 		cur_rm.queue_free()
 		cur_rm = null
 		
-	cur_rm = rooms[GS.rm].instantiate()
+	cur_rm = load(GS.rooms[GS.rm]).instantiate()
 	holder.add_child(cur_rm)
 	cur_rm.win.connect(_win)
 	cur_rm.die.connect(_die)
@@ -63,14 +58,14 @@ func _win():
 		GS.save_best(f,hud.t)
 	GS.mark_cleared(f)
 	
-	if f < rooms.size() -1:
-		print(GS.rm, rooms.size(), "if")
+	if f < GS.total -1:
+		print(GS.rm, GS.total, "if")
 #	idk why this is not working its giving a error so i am using something else claude told me this
 
 	#load_rm(GS.rm + 1)
 		call_deferred("load_rm",f+1 )
 	else:
-		print(GS.rm, rooms.size(), "else")
+		print(GS.rm, GS.total, "else")
 		get_tree().call_deferred("change_scene_to_file", "res://home.tscn")
 	
 	

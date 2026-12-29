@@ -5,7 +5,14 @@ var rm = 0
 var best = {}
 var deaths = 0
 
-var total = 4
+var rooms = [
+"res://Rooms/r1.tscn",
+	"res://Rooms/r2.tscn",
+	"res://Rooms/r3.tscn",
+	"res://Rooms/r4.tscn",
+	"res://Rooms/rm4.tscn"
+]
+var total = rooms.size()
 var unlocked = 1
 var cleared = []
 var sfx = true
