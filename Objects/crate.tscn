@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqkmkbk4ql01d" path="res://crate.gd" id="1_mo0jf"]
 [ext_resource type="Texture2D" uid="uid://dh5chh7g2eh7v" path="res://assets/sprite_0.png" id="2_3rqyi"]
+[ext_resource type="SpriteFrames" uid="uid://g8rreo5x4gkp" path="res://assets/blast.tres" id="3_lnv5e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4417n"]
 size = Vector2(16, 16)
@@ -17,3 +18,7 @@ texture_filter = 1
 position = Vector2(2.3841858e-07, -2.3841858e-07)
 scale = Vector2(0.8000001, 0.8000001)
 texture = ExtResource("2_3rqyi")
+
+[node name="BlastAnim" type="AnimatedSprite2D" parent="." unique_id=2013786688]
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("3_lnv5e")
