@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_rovbh"]
 [ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_sn51n"]
 [ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_ch1bt"]
+[ext_resource type="PackedScene" uid="uid://dx3l8kh1dc302" path="res://Objects/bounce.tscn" id="3_sn51n"]
 [ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_sye74"]
 [ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://Objects/crate.tscn" id="5_ul21w"]
 [ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://Objects/oneway.tscn" id="6_nnt5f"]
@@ -157,6 +158,9 @@ tile_set = SubResource("TileSet_sej8t")
 position = Vector2(32, 220)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1170905092]
+
+[node name="BouncePad" parent="Objects" unique_id=404091524 instance=ExtResource("3_sn51n")]
+position = Vector2(176, 176)
 
 [node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_ch1bt")]
 position = Vector2(440, 226)
