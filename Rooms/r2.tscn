@@ -1,13 +1,18 @@
-[gd_scene format=4 uid="uid://cr157tj0e754u"]
+[gd_scene format=4 uid="uid://iq6x8oyr2dik"]
 
-[ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_4eyr6"]
-[ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_2tfqt"]
-[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_l06on"]
-[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_yt8s5"]
-[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="5_0yxfv"]
+[ext_resource type="Script" uid="uid://vojxgp8wpon8" path="res://rm.gd" id="1_tw3bn"]
+[ext_resource type="Texture2D" uid="uid://djufjstp1cr8b" path="res://icon.svg" id="2_rqxqo"]
+[ext_resource type="PackedScene" uid="uid://ck1yjqxu6hjb2" path="res://Objects/goal.tscn" id="3_mul3m"]
+[ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="4_nsimm"]
+[ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://Objects/crate.tscn" id="5_dt8ll"]
+[ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://Objects/oneway.tscn" id="6_iv10o"]
+[ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="7_o07fb"]
+[ext_resource type="PackedScene" uid="uid://chdweiyoggg6m" path="res://Objects/laser.tscn" id="8_n6tha"]
+[ext_resource type="PackedScene" uid="uid://c0sbskyf2fxto" path="res://Objects/crumble.tscn" id="9_cti34"]
+[ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="10_7gu01"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
-texture = ExtResource("2_2tfqt")
+texture = ExtResource("2_rqxqo")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -141,7 +146,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_sej8t")
 
 [node name="rm" type="Node2D" unique_id=1877203312]
-script = ExtResource("1_4eyr6")
+script = ExtResource("1_tw3bn")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
 position = Vector2(-1, 0)
@@ -153,14 +158,45 @@ position = Vector2(32, 220)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1170905092]
 
-[node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_l06on")]
+[node name="Goal" parent="Objects" unique_id=943757211 instance=ExtResource("3_mul3m")]
 position = Vector2(440, 226)
 
-[node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_yt8s5")]
+[node name="Spike" parent="Objects" unique_id=551118254 instance=ExtResource("4_nsimm")]
 position = Vector2(301, 233)
 
-[node name="Spike2" parent="Objects" unique_id=1281396514 instance=ExtResource("4_yt8s5")]
-position = Vector2(164, 233)
+[node name="Crate37" parent="Objects" unique_id=719220359 instance=ExtResource("5_dt8ll")]
+position = Vector2(120, 216)
 
-[node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("5_0yxfv")]
-position = Vector2(240, 165)
+[node name="Crate38" parent="Objects" unique_id=1833840272 instance=ExtResource("5_dt8ll")]
+position = Vector2(136, 216)
+
+[node name="Crate39" parent="Objects" unique_id=1851034090 instance=ExtResource("5_dt8ll")]
+position = Vector2(152, 216)
+
+[node name="oneway" parent="Objects" unique_id=718387221 instance=ExtResource("6_iv10o")]
+position = Vector2(191, 228)
+
+[node name="oneway2" parent="Objects" unique_id=1001938566 instance=ExtResource("6_iv10o")]
+position = Vector2(207, 228)
+
+[node name="oneway3" parent="Objects" unique_id=942120952 instance=ExtResource("6_iv10o")]
+position = Vector2(223, 228)
+
+[node name="oneway4" parent="Objects" unique_id=1812317653 instance=ExtResource("6_iv10o")]
+position = Vector2(239, 228)
+
+[node name="oneway5" parent="Objects" unique_id=2100362125 instance=ExtResource("6_iv10o")]
+position = Vector2(255, 228)
+
+[node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("7_o07fb")]
+position = Vector2(240, 69)
+
+[node name="LaserGate" parent="Objects" unique_id=512702319 instance=ExtResource("8_n6tha")]
+position = Vector2(328, 196)
+moving = true
+pulse = true
+
+[node name="Crumble2" parent="Objects" unique_id=1110180331 instance=ExtResource("9_cti34")]
+position = Vector2(272, 144)
+
+[node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("10_7gu01")]
