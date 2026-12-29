@@ -254,7 +254,9 @@ okay sooo i finally went to ugly mobile controls and fixed them it was a minor p
 
 ## Save loops, music audio, custom Pixel art, about Popup
 okay so after the menu grind i finally locked in to get it ship ready and and first of all i fixed the bugs that i found in the GS save/load clamping and progress hooks and caught a duplicate double increment bug in main.gd then i created a pixel art for my character in piskel and it looks like a ancient character from India, RAVAN lmaoooo but yeah it was fun creating it and then i added the music audio stuff but foolish me ran again into a bit issue that was that the music was not turning off and then i realised i didn't even create the buses and i was just trying to use them so they were having that negative -1 index but yeah after adding it properly everything works now and i am pretty happy with it! I also added credits for the assets i used tp pay my respects for the creators
-"
+
+## Polishing for Version 1
+so today i did the last sprit for shipping the version 1 of the game and did all the polishing, I created 2 more pixel arts one for the block and one for the one way platform that was pretty fun to make btw and after that i created a blast animation for the crates and wired it up with the AnimatedSprite2D and then i completed the about popup text and added proper credits both on popup and readme, i also finished the read. everything feels pretty polished and i also created 4 more rooms which are pretty fun to play with. and now we are ready to SHIPPP"
 fit_content = true
 horizontal_alignment = 1
 
