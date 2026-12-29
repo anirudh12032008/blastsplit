@@ -11,7 +11,7 @@ var rooms = [
 	"res://Rooms/r3.tscn",
 	"res://Rooms/r4.tscn",
 	"res://Rooms/r5.tscn",
-	"res://Rooms/rm3.tscn"
+	"res://Rooms/r6.tscn"
 ]
 var total = rooms.size()
 var unlocked = 1

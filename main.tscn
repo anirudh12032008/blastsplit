@@ -15,7 +15,6 @@ size = Vector2(16, 24)
 script = ExtResource("1_kek77")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
-visible = false
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
 position = Vector2(16, 214)
