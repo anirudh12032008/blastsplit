@@ -43,6 +43,7 @@ func _setup():
 func apply():
 	var sfxi = AudioServer.get_bus_index("SFX")
 	var musici = AudioServer.get_bus_index("Music")
+	print("SFX idx:", sfxi, " Music idx:", musici, " music:", music)
 	if sfxi != -1:
 		AudioServer.set_bus_mute(sfxi, not sfx)
 	if musici != -1:
