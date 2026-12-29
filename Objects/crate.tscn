@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c03kmaqkqjlmi"]
 
 [ext_resource type="Script" uid="uid://cqkmkbk4ql01d" path="res://crate.gd" id="1_mo0jf"]
-[ext_resource type="Texture2D" uid="uid://dg6yqg3kat8fk" path="res://assets/Crate.png" id="1_uep05"]
+[ext_resource type="Texture2D" uid="uid://dh5chh7g2eh7v" path="res://assets/sprite_0.png" id="2_3rqyi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4417n"]
 size = Vector2(16, 16)
@@ -14,6 +14,6 @@ shape = SubResource("RectangleShape2D_4417n")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490387766]
 texture_filter = 1
-position = Vector2(-2.3841858e-07, -4.7683716e-07)
-scale = Vector2(0.049689442, 0.050632913)
-texture = ExtResource("1_uep05")
+position = Vector2(2.3841858e-07, -2.3841858e-07)
+scale = Vector2(0.8000001, 0.8000001)
+texture = ExtResource("2_3rqyi")
