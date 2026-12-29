@@ -55,20 +55,22 @@ func _win():
 	if busy:
 		return
 	busy = true
-	print("Win in room ", GS.rm)
+	var f = GS.rm
+	print("Win in room ", f)
 	hud.stop_timer()
 	GS.play_audio("win", 0)
 	if hud.t > 0.0:
-		GS.save_best(GS.rm,hud.t)
-	GS.mark_cleared(GS.rm)
+		GS.save_best(f,hud.t)
+	GS.mark_cleared(f)
 	
-	if GS.rm < rooms.size() -1:
-		
+	if f < rooms.size() -1:
+		print(GS.rm, rooms.size(), "if")
 #	idk why this is not working its giving a error so i am using something else claude told me this
 
 	#load_rm(GS.rm + 1)
-		call_deferred("load_rm",GS.rm )
+		call_deferred("load_rm",f+1 )
 	else:
+		print(GS.rm, rooms.size(), "else")
 		get_tree().call_deferred("change_scene_to_file", "res://home.tscn")
 	
 	
