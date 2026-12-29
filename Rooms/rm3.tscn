@@ -272,6 +272,9 @@ position = Vector2(22, 232)
 [node name="Crate36" parent="Objects" unique_id=1271524664 instance=ExtResource("6_0i3um")]
 position = Vector2(6, 232)
 
+[node name="Crate37" parent="Objects" unique_id=2116217899 instance=ExtResource("6_0i3um")]
+position = Vector2(6, 216)
+
 [node name="Crate2" parent="Objects" unique_id=1170669752 instance=ExtResource("6_0i3um")]
 position = Vector2(438, 216)
 

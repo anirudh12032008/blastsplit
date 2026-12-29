@@ -15,6 +15,7 @@ size = Vector2(16, 24)
 script = ExtResource("1_kek77")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
+visible = false
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
 position = Vector2(16, 214)
@@ -22,6 +23,7 @@ scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_left"
+visibility_mode = 1
 
 [node name="BtnRight" type="TouchScreenButton" parent="MobileUI" unique_id=93576929 groups=["Touch"]]
 position = Vector2(104.00001, 260)
@@ -30,6 +32,7 @@ scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_right"
+visibility_mode = 1
 
 [node name="BtnJump" type="TouchScreenButton" parent="MobileUI" unique_id=1510216245 groups=["Touch"]]
 position = Vector2(364, 213.99998)
@@ -37,6 +40,7 @@ rotation = 1.5707964
 scale = Vector2(0.061, 0.061)
 texture_normal = ExtResource("4_1bvp3")
 action = "jump"
+visibility_mode = 1
 
 [node name="BtnShoot" type="TouchScreenButton" parent="MobileUI" unique_id=2053522104 groups=["Touch"]]
 position = Vector2(444.99997, 214)
@@ -44,6 +48,7 @@ rotation = 1.5707964
 scale = Vector2(0.022687925, 0.02263422)
 texture_normal = ExtResource("3_272bh")
 action = "shoot"
+visibility_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
 

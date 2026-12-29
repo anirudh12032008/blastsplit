@@ -1,6 +1,6 @@
 extends Node2D
 var rooms = [
-	preload("res://Rooms/rm3.tscn"),
+	preload("res://Rooms/r1.tscn"),
 	preload("res://Rooms/rm2.tscn"),
 	preload("res://Rooms/rm3.tscn"),
 	preload("res://Rooms/rm4.tscn")

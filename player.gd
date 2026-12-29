@@ -84,7 +84,7 @@ func _physics_process(delta: float) -> void:
 		if touchholds>0 or touchcd >0:
 			pass
 		else:
-			GS.play_audio("shoot", 0.08)
+			#GS.play_audio("shoot", 0.08)
 			
 			bb = bb_max
 	else:
@@ -121,6 +121,7 @@ func _physics_process(delta: float) -> void:
 		ct = 0
 		bb = 0
 		hitstop = 0.04
+		GS.play_audio("shoot", 0.08)
 		for crate in get_tree().get_nodes_in_group("crates"):
 			if crate.has_method("blast"):
 				crate.blast(global_position)
