@@ -43,7 +43,7 @@ the art is not completely mine yet but with the later versions of the game i'll 
 - more obstacles
 - pets
 - customize character
-- more cool sound effects
+- more cool sound effectss
 - different guns
 
 ## Credits:

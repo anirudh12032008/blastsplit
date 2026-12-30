@@ -4,7 +4,8 @@ const SAVE = "user://save.cfg"
 var rm = 0
 var best = {}
 var deaths = 0
-
+var coins = []
+var pending = []
 var rooms = [
 "res://Rooms/r1.tscn",
 	"res://Rooms/r2.tscn",
@@ -28,6 +29,7 @@ var sfxs = {
 	"die": "res://assets/audio/die.mp3",
 	"win": "res://assets/audio/win.mp3",
 	"click": "res://assets/audio/click.mp3",
+	"coin": "res://assets/audio/coin.mp3"
 }
 const MUSICFILE = "res://assets/audio/bgm.mp3"
 

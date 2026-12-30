@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dx3l8kh1dc302"]
 
-[ext_resource type="Script" uid="uid://dilmksl3444aq" path="res://bounce.gd" id="1_6do1r"]
+[ext_resource type="Script" uid="uid://dilmksl3444aq" path="res://Objects/bounce.gd" id="1_6do1r"]
 [ext_resource type="Texture2D" uid="uid://dmml58t4cwhxu" path="res://assets/a443f9a6f7f0890.png" id="2_bklnn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ug7ek"]

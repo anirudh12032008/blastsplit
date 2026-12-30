@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://Objects/crate.tscn" id="5_lwihq"]
 [ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://Objects/oneway.tscn" id="6_dbjcc"]
 [ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="7_f2ood"]
+[ext_resource type="PackedScene" uid="uid://7dybttulbhpq" path="res://Objects/coin.tscn" id="7_tqmx8"]
 [ext_resource type="Theme" uid="uid://dipx8nmplwu0m" path="res://assets/default2.tres" id="8_odln0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
@@ -284,6 +285,9 @@ position = Vector2(22, 228)
 
 [node name="oneway40" parent="Objects" unique_id=2100000548 instance=ExtResource("6_dbjcc")]
 position = Vector2(6, 228)
+
+[node name="Coin" parent="Objects" unique_id=584045248 instance=ExtResource("7_tqmx8")]
+position = Vector2(81, 192)
 
 [node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("7_f2ood")]
 

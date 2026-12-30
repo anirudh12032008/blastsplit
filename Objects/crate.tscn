@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c03kmaqkqjlmi"]
 
-[ext_resource type="Script" uid="uid://cqkmkbk4ql01d" path="res://crate.gd" id="1_mo0jf"]
+[ext_resource type="Script" uid="uid://cqkmkbk4ql01d" path="res://Objects/crate.gd" id="1_mo0jf"]
 [ext_resource type="Texture2D" uid="uid://dh5chh7g2eh7v" path="res://assets/sprite_0.png" id="2_3rqyi"]
 [ext_resource type="SpriteFrames" uid="uid://g8rreo5x4gkp" path="res://assets/blast.tres" id="3_lnv5e"]
 

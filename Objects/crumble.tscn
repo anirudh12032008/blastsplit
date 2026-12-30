@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c0sbskyf2fxto"]
 
-[ext_resource type="Script" uid="uid://cp8up0agkrv25" path="res://crumble.gd" id="1_gj12i"]
+[ext_resource type="Script" uid="uid://cp8up0agkrv25" path="res://Objects/crumble.gd" id="1_gj12i"]
 [ext_resource type="Texture2D" uid="uid://ca1jh8ejs103i" path="res://assets/25_stone_block.png" id="1_rycp5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rycp5"]

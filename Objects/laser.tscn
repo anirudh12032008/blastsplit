@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chdweiyoggg6m"]
 
-[ext_resource type="Script" uid="uid://def520d6574mt" path="res://laser.gd" id="1_6vqwg"]
+[ext_resource type="Script" uid="uid://def520d6574mt" path="res://Objects/laser.gd" id="1_6vqwg"]
 [ext_resource type="Texture2D" uid="uid://7pnhb33gfq1o" path="res://assets/laser-beam-pixel-art-11563037601qamote2gip Background Removed.png" id="1_fn5yt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6vqwg"]
