@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="7_o07fb"]
 [ext_resource type="PackedScene" uid="uid://chdweiyoggg6m" path="res://Objects/laser.tscn" id="8_n6tha"]
 [ext_resource type="PackedScene" uid="uid://c0sbskyf2fxto" path="res://Objects/crumble.tscn" id="9_cti34"]
+[ext_resource type="PackedScene" uid="uid://7dybttulbhpq" path="res://Objects/coin.tscn" id="9_tw3bn"]
 [ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="10_7gu01"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
@@ -300,5 +301,8 @@ position = Vector2(184, 184)
 
 [node name="Crumble6" parent="Objects" unique_id=1663246646 instance=ExtResource("9_cti34")]
 position = Vector2(248, 184)
+
+[node name="Coin" parent="Objects" unique_id=584045248 instance=ExtResource("9_tw3bn")]
+position = Vector2(215, 144)
 
 [node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("10_7gu01")]

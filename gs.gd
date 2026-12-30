@@ -95,6 +95,7 @@ func save_cfg():
 	c.set_value("progress", "cleared_rooms", cleared)
 	c.set_value("settings", "sfx_enabled", sfx)
 	c.set_value("settings", "music_enabled", music)
+	c.set_value("progress", "coins", coins)
 	
 	c.save(SAVE)
 	
@@ -108,6 +109,7 @@ func load_cfg():
 		var saved_cleared = c.get_value("progress", "cleared_rooms", [])
 		sfx = c.get_value("settings", "sfx_enabled", true)
 		music = c.get_value("settings", "music_enabled", true)
+		coins = c.get_value("progress", "coins", [])
 		cleared.clear()
 		for r in saved_cleared:
 			cleared.append(int(r))
@@ -137,6 +139,12 @@ func set_room(room: int)-> void:
 			save_cfg()
 			
 		
+func bank_coins():
+	for id in pending:
+		if not coins.has(id):
+			coins.append(id)
+	pending.clear()
+	
 		
 		
 	

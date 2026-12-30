@@ -5,7 +5,7 @@ extends CanvasLayer
 @onready var bl = $MarginContainer/HBoxContainer/Best
 @onready var dl = $MarginContainer/HBoxContainer/Deaths
 @onready var rl = $MarginContainer/HBoxContainer/Room
-
+@onready var cl = $Coins
 var t = 0
 var run = true
 
@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 		bl.text= "Best: %.1fs" % GS.best[GS.rm]
 	else:
 		bl.text = "Best: --"
+	cl.text = "Coins: %d" % (GS.coins.size()+ GS.pending.size())
 
 
 func reset_timer():

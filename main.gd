@@ -22,7 +22,8 @@ func load_rm(i:int):
 		holder.remove_child(cur_rm)
 		cur_rm.queue_free()
 		cur_rm = null
-		
+	
+	GS.pending.clear()
 	cur_rm = load(GS.rooms[GS.rm]).instantiate()
 	holder.add_child(cur_rm)
 	cur_rm.win.connect(_win)
@@ -56,6 +57,7 @@ func _win():
 	GS.play_audio("win", 0)
 	if hud.t > 0.0:
 		GS.save_best(f,hud.t)
+	GS.bank_coins()
 	GS.mark_cleared(f)
 	
 	if f < GS.total -1:
