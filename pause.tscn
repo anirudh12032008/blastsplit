@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d22k4koicjbu1"]
+
+[ext_resource type="Theme" uid="uid://dipx8nmplwu0m" path="res://assets/default2.tres" id="1_45vjg"]
+[ext_resource type="Script" uid="uid://d4fcdd04l2o4q" path="res://pause.gd" id="1_aq7p1"]
+
+[node name="Pause" type="CanvasLayer" unique_id=1611692238]
+process_mode = 3
+layer = 10
+script = ExtResource("1_aq7p1")
+
+[node name="Label" type="Label" parent="." unique_id=944460117]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1848931262]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4392157)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1101808490]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Center" unique_id=863710576]
+layout_mode = 2
+theme = ExtResource("1_45vjg")
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Center/VBoxContainer" unique_id=891867065]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Center/VBoxContainer" unique_id=2010192842]
+layout_mode = 2
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Center/VBoxContainer" unique_id=955218529]
+layout_mode = 2
+text = "Restart"
+
+[node name="Menu" type="Button" parent="Center/VBoxContainer" unique_id=1554464564]
+layout_mode = 2
+text = "Main Menu"

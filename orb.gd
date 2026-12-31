@@ -32,7 +32,7 @@ func _hit(b):
 	on = false
 	col.set_deferred("disabled",true)
 	sp.modulate.a = 0.25
-	await get_tree().create_timer(sp_time).timeout
+	await get_tree().create_timer(sp_time, false).timeout
 	if not is_inside_tree():
 		return
 	on = true

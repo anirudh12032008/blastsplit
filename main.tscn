@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bve55thlopnbf" path="res://assets/king.png" id="5_272bh"]
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://d22k4koicjbu1" path="res://pause.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
@@ -73,3 +74,5 @@ texture = ExtResource("5_lquwl")
 [node name="RoomHolder" type="Node" parent="." unique_id=696099047]
 
 [node name="Hud" parent="." unique_id=982334115 instance=ExtResource("10_4c57u")]
+
+[node name="Pause" parent="." unique_id=1611692238 instance=ExtResource("8_5vw27")]
