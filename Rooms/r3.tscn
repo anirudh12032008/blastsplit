@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c7ubwq77q1lob" path="res://Objects/oneway.tscn" id="7_v1s63"]
 [ext_resource type="PackedScene" uid="uid://ysm2iok5b226" path="res://Objects/orb.tscn" id="8_2uehv"]
 [ext_resource type="PackedScene" uid="uid://chdweiyoggg6m" path="res://Objects/laser.tscn" id="9_1yw3d"]
+[ext_resource type="PackedScene" uid="uid://7dybttulbhpq" path="res://Objects/coin.tscn" id="10_2aehv"]
 [ext_resource type="PackedScene" uid="uid://c0sbskyf2fxto" path="res://Objects/crumble.tscn" id="10_rke3h"]
 [ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="11_135nb"]
 
@@ -294,5 +295,14 @@ position = Vector2(455, 235)
 
 [node name="Spike25" parent="Objects" unique_id=1268697760 instance=ExtResource("5_v462k")]
 position = Vector2(471, 235)
+
+[node name="Coin" parent="Objects" unique_id=584045248 instance=ExtResource("10_2aehv")]
+position = Vector2(209, 124)
+
+[node name="Coin2" parent="Objects" unique_id=1282449271 instance=ExtResource("10_2aehv")]
+position = Vector2(272, 124)
+
+[node name="Coin3" parent="Objects" unique_id=1047244681 instance=ExtResource("10_2aehv")]
+position = Vector2(327, 12)
 
 [node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("11_135nb")]

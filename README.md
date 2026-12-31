@@ -58,7 +58,8 @@ the art is not completely mine yet but with the later versions of the game i'll 
   - [freesound_community](https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=85989) (track #85989)
   - [freesound_community](https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=82807) (track #82807)
   - [Universfield](https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=147358) (track #147358)
-
+- Art: 
+	- [Craftpix] (https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set)
 ## AI disclosure
 
 NO art or music or asset is AI generated. NO ai agent has directly interacted with the project. since i was very new to godot i did use gemini and claude to help me debug issues but everything involved human interactions! each devlog shows exactly what i did and what i took help for. but i would hate if people start to vibecode games cause this was legit one of the best things i tried making!! and i really loved it especially creating the art and working

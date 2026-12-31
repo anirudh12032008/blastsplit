@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://2jllckdosddg"]
 
 [ext_resource type="Script" uid="uid://dayhvukx60dwo" path="res://home.gd" id="1_2ayvv"]
-[ext_resource type="Texture2D" uid="uid://chifpk0wl1gea" path="res://assets/4e19e45a13e0cee1b03e5a15a8338f5f.jpg" id="1_tt30a"]
 [ext_resource type="FontFile" uid="uid://dm1ug3plcff3t" path="res://assets/PressStart2P-Regular.ttf" id="2_1ey7h"]
+[ext_resource type="Texture2D" uid="uid://bqj27bstp0x7l" path="res://assets/1.png" id="2_2ayvv"]
 [ext_resource type="Theme" uid="uid://dipx8nmplwu0m" path="res://assets/default2.tres" id="3_o1ld7"]
 
 [node name="Home" type="Control" unique_id=728443553]
@@ -15,8 +15,8 @@ grow_vertical = 2
 script = ExtResource("1_2ayvv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1608413656]
-scale = Vector2(0.48000008, 0.40779614)
-texture = ExtResource("1_tt30a")
+scale = Vector2(0.8333333, 0.8333333)
+texture = ExtResource("2_2ayvv")
 centered = false
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1089462822]
@@ -230,11 +230,12 @@ github: anirudh12032008
 instagram: anirudh_sahu_12
 
 Credits:
-ART: Custom Pixel art
+ART: Custom Pixel art and https://free-game-assets.itch.io/free-sky-with-clouds-background-pixel-art-set 
 Music: ARPMedia (Pixelbay #577821)
 SFX: freesound_community ( #81135, #85989, #82807),
 floraphonic ( #170410 ), Humor Dome( #454474 ),  Universfield ( #14758 ) 
 Meldix success #340660 via Pixabay
+
 
 Devlogs:
 ## Initialize the scene and created recoil mech

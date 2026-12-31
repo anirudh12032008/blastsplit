@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c0sbskyf2fxto" path="res://Objects/crumble.tscn" id="8_expnx"]
 [ext_resource type="PackedScene" uid="uid://c03kmaqkqjlmi" path="res://Objects/crate.tscn" id="9_8scq0"]
 [ext_resource type="PackedScene" uid="uid://ckdq8r1ceay4r" path="res://Objects/spike.tscn" id="9_34yki"]
+[ext_resource type="PackedScene" uid="uid://7dybttulbhpq" path="res://Objects/coin.tscn" id="10_ciqbt"]
 [ext_resource type="PackedScene" uid="uid://dl4resw4iooeb" path="res://Objects/side_wall.tscn" id="10_xjb5s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sej8t"]
@@ -312,5 +313,14 @@ position = Vector2(136, 136)
 
 [node name="Crate33" parent="Objects" unique_id=857323732 instance=ExtResource("9_8scq0")]
 position = Vector2(136, 120)
+
+[node name="Coin" parent="Objects" unique_id=584045248 instance=ExtResource("10_ciqbt")]
+position = Vector2(135, 64)
+
+[node name="Coin2" parent="Objects" unique_id=786020810 instance=ExtResource("10_ciqbt")]
+position = Vector2(272, 123)
+
+[node name="Coin3" parent="Objects" unique_id=1192268921 instance=ExtResource("10_ciqbt")]
+position = Vector2(159, 211)
 
 [node name="Side wall" parent="." unique_id=1808954036 instance=ExtResource("10_xjb5s")]
