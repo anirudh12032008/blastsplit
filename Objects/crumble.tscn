@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0sbskyf2fxto"]
 
 [ext_resource type="Script" uid="uid://cp8up0agkrv25" path="res://Objects/crumble.gd" id="1_gj12i"]
-[ext_resource type="Texture2D" uid="uid://ca1jh8ejs103i" path="res://assets/25_stone_block.png" id="1_rycp5"]
+[ext_resource type="Texture2D" uid="uid://b47sbrfnlj5et" path="res://assets/crumble.png" id="2_n1ips"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rycp5"]
 size = Vector2(14, 18)
@@ -22,4 +22,6 @@ shape = SubResource("RectangleShape2D_rycp5")
 shape = SubResource("RectangleShape2D_qmnda")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=416329111]
-texture = ExtResource("1_rycp5")
+position = Vector2(2.3841858e-07, 2.3841858e-07)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_n1ips")

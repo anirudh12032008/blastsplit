@@ -8,19 +8,18 @@
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://bxy208ndnhnv" path="res://assets/flash.png" id="7_4c57u"]
 [ext_resource type="PackedScene" uid="uid://d22k4koicjbu1" path="res://pause.tscn" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dusac24ofqsca" path="res://assets/shell.png" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://x2ose5ui3xc2" path="res://camera.gd" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(16, 24)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kek77"]
-load_path = "res://.godot/imported/shell.png-f4afb6b9e9e14dc297a9396a0c8fc562.ctex"
-
 [node name="Main" type="Node2D" unique_id=634718133]
 script = ExtResource("1_kek77")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
+visible = false
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
 position = Vector2(16, 214)
@@ -77,14 +76,16 @@ scale = Vector2(0.04, 0.04)
 texture = ExtResource("5_lquwl")
 
 [node name="Flash" type="Sprite2D" parent="Player/Gun" unique_id=1953626367]
+visible = false
+modulate = Color(1, 1, 1, 0.65882355)
 position = Vector2(21, 1)
-scale = Vector2(0.01, 0.01)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_4c57u")
 
 [node name="Shellfx" type="CPUParticles2D" parent="Player" unique_id=1882818713]
 emitting = false
 amount = 1
-texture = SubResource("CompressedTexture2D_kek77")
+texture = ExtResource("8_efxa6")
 lifetime = 0.62
 one_shot = true
 explosiveness = 1.0
@@ -94,8 +95,6 @@ initial_velocity_min = 90.0
 initial_velocity_max = 130.0
 angular_velocity_min = -720.0
 angular_velocity_max = 720.0
-scale_amount_min = 0.01
-scale_amount_max = 0.01
 
 [node name="RoomHolder" type="Node" parent="." unique_id=696099047]
 
