@@ -37,6 +37,7 @@ func _off():
 	touchcd = 0.12
 
 @onready var gun = $Gun/GunSprite
+@onready var Mgun = $Gun
 @onready var king = $Sprite2D
 @onready var fx = $Shellfx
 @onready var flash = $Gun/Flash
@@ -71,7 +72,7 @@ func _physics_process(delta: float) -> void:
 	gun.flip_v = left
 	#gun.position.y = -3 if left else 3
 	gun.position.x = move_toward(gun.position.x,10,40*delta)
-	gun.look_at(aim)
+	Mgun.look_at(aim)
 	
 	
 	if is_on_floor():

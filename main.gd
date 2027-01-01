@@ -4,6 +4,8 @@ extends Node2D
 @onready var holder = $RoomHolder
 @onready var player =$Player
 @onready var hud=$Hud
+@onready var dfx = $Deathfx
+@onready var rpt = $Rptimer
 var cur_rm:Node = null
 var busy = false
 func _ready() -> void:
@@ -40,6 +42,8 @@ func reset_player():
 	if cur_rm.has_node("Spawn"):
 		player.global_position= cur_rm.get_node("Spawn").global_position
 	player.velocity = Vector2.ZERO
+	player.bb = 0
+	player.jb = 0
 	if "shells" in player and "max_shells" in player:
 		player.shells = player.max_shells
 	
@@ -79,8 +83,15 @@ func _die():
 	get_tree().call_group("camera", "shake", 5)
 
 	#load_rm(GS.rm)
-	call_deferred("load_rm", GS.rm)
-
+	#call_deferred("load_rm", GS.rm)
+	hud.stop_timer()
+	dfx.global_position= player.global_position
+	dfx.restart()
+	player.hide()
+	player.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
+	rpt.start()
+	
+	
 
 #func _is_over_Touch(pos: Vector2)->bool:
 #	for btn in get_tree().get_nodes_in_group("Touch"):
@@ -93,3 +104,10 @@ func _die():
 #				return true
 #	return false
 	
+
+
+func _on_rptimer_timeout() -> void:
+	 # Replace with function body.
+	load_rm(GS.rm)
+	player.show()
+	player.process_mode = Node.PROCESS_MODE_INHERIT

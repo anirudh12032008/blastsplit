@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dusac24ofqsca" path="res://assets/shell.png" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://x2ose5ui3xc2" path="res://camera.gd" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
+[ext_resource type="Texture2D" uid="uid://4cohsisenjmc" path="res://assets/bit.png" id="12_dg77c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(16, 24)
@@ -86,7 +87,6 @@ texture = ExtResource("7_4c57u")
 emitting = false
 amount = 1
 texture = ExtResource("8_efxa6")
-lifetime = 0.62
 one_shot = true
 explosiveness = 1.0
 spread = 20.68
@@ -108,5 +108,21 @@ position = Vector2(240, 135)
 script = ExtResource("9_kek77")
 
 [node name="Deathfx" type="CPUParticles2D" parent="." unique_id=420599452]
-visible = false
 emitting = false
+amount = 24
+texture = ExtResource("12_dg77c")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 400)
+initial_velocity_min = 60.0
+initial_velocity_max = 160.0
+color = Color(1, 0.8, 0.2509804, 1)
+
+[node name="Rptimer" type="Timer" parent="." unique_id=1278412063]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="timeout" from="Rptimer" to="." method="_on_rptimer_timeout"]
