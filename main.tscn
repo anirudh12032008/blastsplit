@@ -107,3 +107,7 @@ visible = false
 [node name="Camera2D" type="Camera2D" parent="." unique_id=348212114]
 position = Vector2(240, 135)
 script = ExtResource("9_kek77")
+
+[node name="Deathfx" type="CPUParticles2D" parent="." unique_id=420599452]
+visible = false
+emitting = false
