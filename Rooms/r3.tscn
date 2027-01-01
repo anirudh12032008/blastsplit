@@ -197,6 +197,7 @@ position = Vector2(472, 84)
 
 [node name="Orb" parent="Objects" unique_id=1912468218 instance=ExtResource("8_2uehv")]
 position = Vector2(240, 69)
+move_off = Vector2(0, 24)
 
 [node name="LaserGate" parent="Objects" unique_id=512702319 instance=ExtResource("9_1yw3d")]
 position = Vector2(328, 198)

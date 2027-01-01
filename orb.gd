@@ -1,6 +1,5 @@
 extends Area2D
 
-@onready var cd = $Cd
 @onready var sp = $Sprite2D
 @onready var col = $CollisionShape2D
 var on = true
@@ -21,7 +20,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if move_off != Vector2.ZERO:
 		t += delta * move_s
-		global_position = base + move_off + sin(t)
+		global_position = base + move_off * sin(t)
 	
 func _hit(b):
 	if not on  or b.name != "Player":
@@ -38,9 +37,3 @@ func _hit(b):
 	on = true
 	col.set_deferred("disabled", false)
 	sp.modulate.a = 1
-
-
-func _back():
-	on = true
-	sp.visible = true
-	col.set_deferred("disabled", false)
