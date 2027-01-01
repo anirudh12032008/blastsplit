@@ -38,7 +38,8 @@ func _off():
 
 @onready var gun = $Gun/GunSprite
 @onready var Mgun = $Gun
-@onready var king = $Sprite2D
+@onready var king = $squash/Sprite2D
+@onready var anim = $squashanim
 @onready var fx = $Shellfx
 @onready var flash = $Gun/Flash
 var ft = 0
@@ -67,7 +68,7 @@ func _physics_process(delta: float) -> void:
 	ft = max(ft-delta, 0)
 	flash.visible = ft > 0
 	var aim = get_global_mouse_position()
-	var left = aim.x <global_position.x
+	var left = aim.x < global_position.x
 	king.flip_h = left
 	gun.flip_v = left
 	#gun.position.y = -3 if left else 3
@@ -103,6 +104,7 @@ func _physics_process(delta: float) -> void:
 	
 	if jb > 0 and ct > 0:
 		velocity.y = jp
+		pop("jump")
 		jb = 0
 		ct = 0
 		
@@ -138,6 +140,7 @@ func _physics_process(delta: float) -> void:
 		fx.global_rotation = d.angle()
 		fx.direction= Vector2.RIGHT
 		fx.restart()
+		pop("shoot")
 		#flash.scale = Vector2(0.001, 0.001)
 		gun.position.x = 5
 		ct = 0
@@ -151,7 +154,16 @@ func _physics_process(delta: float) -> void:
 	has_shell = shells >0
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
-		
+	
+	var y = is_on_floor()
+	var s = velocity.y
+	
 	move_and_slide()
-		
+	if is_on_floor() and not y and s > 150:
+		pop("land")
+
+
+func pop(a: String):
+	anim.stop()
+	anim.play(a)
 		
