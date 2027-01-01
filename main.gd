@@ -76,6 +76,7 @@ func _die():
 	busy = true
 	GS.play_audio("die", 0)
 	GS.add_death()
+	get_tree().call_group("camera", "shake", 5)
 
 	#load_rm(GS.rm)
 	call_deferred("load_rm", GS.rm)

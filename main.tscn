@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bve55thlopnbf" path="res://assets/king.png" id="5_272bh"]
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://d22k4koicjbu1" path="res://pause.tscn" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://x2ose5ui3xc2" path="res://camera.gd" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://rwvrluywagc1" path="res://hud.tscn" id="10_4c57u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
@@ -76,3 +77,7 @@ texture = ExtResource("5_lquwl")
 [node name="Hud" parent="." unique_id=982334115 instance=ExtResource("10_4c57u")]
 
 [node name="Pause" parent="." unique_id=1611692238 instance=ExtResource("8_5vw27")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=348212114]
+position = Vector2(240, 135)
+script = ExtResource("9_kek77")

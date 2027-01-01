@@ -130,9 +130,10 @@ func _physics_process(delta: float) -> void:
 		bb = 0
 		hitstop = 0.04
 		GS.play_audio("shoot", 0.08)
+		get_tree().call_group("camera", "shake", 2)
 		for crate in get_tree().get_nodes_in_group("crates"):
-			if crate.has_method("blast"):
-				crate.blast(global_position)
+			if crate.has_method("blast") and crate.blast(global_position):
+				get_tree().call_group("camera", "shake", 4)
 	has_shell = shells >0
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
