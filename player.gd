@@ -38,6 +38,9 @@ func _off():
 
 @onready var gun = $Gun/GunSprite
 @onready var king = $Sprite2D
+@onready var fx = $Shellfx
+@onready var flash = $Gun/Flash
+var ft = 0
 func _is_over_Touch(pos: Vector2)->bool:
 	for btn in get_tree().get_nodes_in_group("Touch"):
 		if btn is TouchScreenButton and btn.is_pressed():
@@ -60,7 +63,8 @@ func _physics_process(delta: float) -> void:
 	if hitstop>0:
 		hitstop -= delta
 		return
-		
+	ft = max(ft-delta, 0)
+	flash.visible = ft > 0
 	var aim = get_global_mouse_position()
 	var left = aim.x <global_position.x
 	king.flip_h = left
@@ -125,6 +129,15 @@ func _physics_process(delta: float) -> void:
 			d = Vector2.DOWN
 		velocity = -d *blast_force
 		shells -= 1
+		ft = 0.06
+		flash.visible = true
+		flash.rotation = randf_range(-0.4, 0.4)
+		#fx.direction = Vector2( 1 if d.x <0 else-1,1.5).normalized()
+		fx.global_position = gun.global_position
+		fx.global_rotation = d.angle()
+		fx.direction= Vector2.RIGHT
+		fx.restart()
+		#flash.scale = Vector2(0.001, 0.001)
 		gun.position.x = 5
 		ct = 0
 		bb = 0
