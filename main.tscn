@@ -109,26 +109,29 @@ script = ExtResource("1_kek77")
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
-position = Vector2(16, 214)
-scale = Vector2(0.061, 0.061)
+modulate = Color(1, 1, 1, 0.5882353)
+position = Vector2(10, 202)
+scale = Vector2(0.08, 0.08)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_left"
 visibility_mode = 1
 
 [node name="BtnRight" type="TouchScreenButton" parent="MobileUI" unique_id=93576929 groups=["Touch"]]
-position = Vector2(104.00001, 260)
+modulate = Color(1, 1, 1, 0.5882353)
+position = Vector2(138, 261)
 rotation = 3.1415927
-scale = Vector2(0.061, 0.061)
+scale = Vector2(0.08, 0.08)
 texture_normal = ExtResource("4_1bvp3")
 passby_press = true
 action = "move_right"
 visibility_mode = 1
 
 [node name="BtnJump" type="TouchScreenButton" parent="MobileUI" unique_id=1510216245 groups=["Touch"]]
-position = Vector2(364, 213.99998)
+modulate = Color(1, 1, 1, 0.5882353)
+position = Vector2(470, 202)
 rotation = 1.5707964
-scale = Vector2(0.061, 0.061)
+scale = Vector2(0.08, 0.08)
 texture_normal = ExtResource("4_1bvp3")
 action = "jump"
 visibility_mode = 1
