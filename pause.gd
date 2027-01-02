@@ -13,6 +13,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle()
 
 func _toggle():
+	if get_tree().paused and not visible:return
 	visible = not visible
 	get_tree().paused = visible
 func _restart():

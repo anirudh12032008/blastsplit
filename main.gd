@@ -32,7 +32,7 @@ func load_rm(i:int):
 	cur_rm.die.connect(_die)
 	
 	reset_player()
-	
+	hud.show()
 	hud.reset_timer()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -51,7 +51,8 @@ func reset_player():
 	if "has_shell" in player:
 		player.has_shell= true
 		
-		
+var old = 0
+@onready var complete = $LevelComplete
 func _win():
 	if busy:
 		return
@@ -70,16 +71,26 @@ func _win():
 
 	GS.bank_coins()
 	GS.mark_cleared(f)
+	old = f
+	hud.hide()
+	complete.open(got)
 	
-	if f < GS.total -1:
-		print(GS.rm, GS.total, "if")
-#	idk why this is not working its giving a error so i am using something else claude told me this
-
-	#load_rm(GS.rm + 1)
-		call_deferred("load_rm",f+1 )
+func _next():
+	complete.hide()
+	get_tree().paused = false
+	if old < GS.total - 1:
+		load_rm(old + 1)
 	else:
-		print(GS.rm, GS.total, "else")
-		get_tree().call_deferred("change_scene_to_file", "res://home.tscn")
+		get_tree().change_scene_to_file("res://home.tscn")
+#	if f < GS.total -1:
+#		print(GS.rm, GS.total, "if")
+##	idk why this is not working its giving a error so i am using something else claude told me this
+#
+#	#load_rm(GS.rm + 1)
+#		call_deferred("load_rm",f+1 )
+#	else:
+#		print(GS.rm, GS.total, "else")
+#		get_tree().call_deferred("change_scene_to_file", "res://home.tscn")
 	
 	
 func _die():

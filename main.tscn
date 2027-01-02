@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bl71pkk1bv36l" path="res://main.gd" id="1_kek77"]
 [ext_resource type="Script" uid="uid://b7ah2rwhufwoo" path="res://player.gd" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c8k0wa1ntbkg6" path="res://level_complete.tscn" id="2_vivmo"]
 [ext_resource type="Texture2D" uid="uid://iv3ol1e5mm26" path="res://assets/shoot.png" id="3_272bh"]
 [ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bve55thlopnbf" path="res://assets/king.png" id="5_272bh"]
@@ -261,6 +262,12 @@ color = Color(1, 0.8, 0.2509804, 1)
 wait_time = 0.6
 one_shot = true
 
+[node name="LevelComplete2" parent="." unique_id=966414205 instance=ExtResource("2_vivmo")]
+visible = false
+
 [connection signal="flicked" from="MobileUI/Touchaim" to="Player" method="_aimflicked"]
 [connection signal="pressed" from="Hud/PauseBtn2" to="Pause" method="_toggle"]
 [connection signal="timeout" from="Rptimer" to="." method="_on_rptimer_timeout"]
+[connection signal="pressed" from="LevelComplete2/CenterContainer/VBoxContainer/btns/Button" to="." method="_next"]
+
+[editable path="LevelComplete2"]

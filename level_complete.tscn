@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c8k0wa1ntbkg6"]
 
 [ext_resource type="Theme" uid="uid://dipx8nmplwu0m" path="res://assets/default2.tres" id="1_sxtul"]
+[ext_resource type="Script" uid="uid://cr71algv2oday" path="res://level_complete.gd" id="1_xvwna"]
 [ext_resource type="Texture2D" uid="uid://byskn1qvbe4t7" path="res://assets/star2.png" id="2_jia4s"]
 
 [sub_resource type="Animation" id="Animation_jia4s"]
@@ -245,6 +246,7 @@ _data = {
 [node name="LevelComplete" type="CanvasLayer" unique_id=966414205]
 process_mode = 3
 layer = 5
+script = ExtResource("1_xvwna")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1685281939]
 anchors_preset = 15

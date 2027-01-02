@@ -76,6 +76,7 @@ func play_audio(key: String,j=0.06,off=0):
 			p.play()
 			return
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_cfg()
 	_setup()
 	
