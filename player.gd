@@ -20,9 +20,11 @@ var max_shells = 2
 var shells = 2
 var touchholds = 0
 var touchcd = 0
-
+@export var ts: PackedScene
+var trail: CPUParticles2D
 
 func _ready() -> void:
+	set_trail(ts)
 	for btn in get_tree().get_nodes_in_group("Touch"):
 		if btn is TouchScreenButton and btn.name != "BtnShoot":
 			btn.pressed.connect(_on)
@@ -161,7 +163,16 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if is_on_floor() and not y and s > 150:
 		pop("land")
+	trail.emitting = velocity.length()> 60
 
+
+
+func set_trail(s: PackedScene):
+	if trail:
+		trail.queue_free()
+	trail = s.instantiate()
+	add_child(trail)
+	
 
 func pop(a: String):
 	anim.stop()

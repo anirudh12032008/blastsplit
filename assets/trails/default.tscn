@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bwbaagnken7as"]
+
+[ext_resource type="Texture2D" uid="uid://4cohsisenjmc" path="res://assets/bit.png" id="1_1ydho"]
+[ext_resource type="Gradient" uid="uid://4qxbslsbppb8" path="res://assets/trails/default.tres" id="2_btfx8"]
+
+[node name="Trail" type="CPUParticles2D" unique_id=1931272626]
+show_behind_parent = true
+position = Vector2(0, 4)
+emitting = false
+amount = 16
+texture = ExtResource("1_1ydho")
+lifetime = 0.38
+emission_shape = 1
+emission_sphere_radius = 4.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 8.0
+color_ramp = ExtResource("2_btfx8")

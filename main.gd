@@ -44,6 +44,7 @@ func reset_player():
 	player.velocity = Vector2.ZERO
 	player.bb = 0
 	player.jb = 0
+	player.trail.restart()
 	if "shells" in player and "max_shells" in player:
 		player.shells = player.max_shells
 	

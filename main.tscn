@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://stwwigxq5dd3" path="res://assets/left.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://bve55thlopnbf" path="res://assets/king.png" id="5_272bh"]
 [ext_resource type="Texture2D" uid="uid://dvtlf1dyyb2dv" path="res://assets/gun.png" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bwbaagnken7as" path="res://assets/trails/default.tscn" id="5_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://bxy208ndnhnv" path="res://assets/flash.png" id="7_4c57u"]
 [ext_resource type="PackedScene" uid="uid://d22k4koicjbu1" path="res://pause.tscn" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://dusac24ofqsca" path="res://assets/shell.png" id="8_efxa6"]
@@ -145,6 +146,7 @@ visibility_mode = 1
 [node name="Player" type="CharacterBody2D" parent="." unique_id=503462780]
 position = Vector2(60, 200)
 script = ExtResource("2_h2yge")
+ts = ExtResource("5_ycdy4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1538909446]
 shape = SubResource("RectangleShape2D_h2yge")
