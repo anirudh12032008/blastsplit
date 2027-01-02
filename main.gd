@@ -62,6 +62,12 @@ func _win():
 	GS.play_audio("win", 0)
 	if hud.t > 0.0:
 		GS.save_best(f,hud.t)
+	var got = cur_rm.stars_for(hud.t)
+	GS.save_stars(f, got)
+	#print("stars: ", got, "Bank: ", GS.bank)
+	GS.pay(got, not GS.cleared.has(f+1))
+	print("stars: ", got, "Bank: ", GS.bank)
+
 	GS.bank_coins()
 	GS.mark_cleared(f)
 	

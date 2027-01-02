@@ -6,6 +6,10 @@ var best = {}
 var deaths = 0
 var coins = []
 var pending = []
+var bank = 0
+var stars = {}
+const FIRST = [8, 11, 15]
+const REPLAY = [2,3,5]
 var rooms = [
 "res://Rooms/r1.tscn",
 	"res://Rooms/r2.tscn",
@@ -84,6 +88,12 @@ func save_best(i: int, t:float):
 func add_death()-> void:
 	deaths += 1
 	save_cfg()
+
+func pay(s: int, first: bool):
+	bank+= FIRST[s-1] if first else REPLAY[s-1]
+func save_stars(i:int, s: int):
+	stars[i] = max(s, stars.get(i, 0))
+	
 	
 
 func save_cfg():
@@ -96,6 +106,8 @@ func save_cfg():
 	c.set_value("settings", "sfx_enabled", sfx)
 	c.set_value("settings", "music_enabled", music)
 	c.set_value("progress", "coins", coins)
+	c.set_value("progress", "bank", bank)
+	c.set_value("run", "stars", stars)
 	
 	c.save(SAVE)
 	
@@ -103,6 +115,7 @@ func load_cfg():
 	var c = ConfigFile.new()
 	if c.load(SAVE)==OK:
 		best = c.get_value("run", "best", {})
+		stars = c.get_value("run", "stars", {})
 		deaths = int(c.get_value("run", "deaths", 0))
 		rm = int(c.get_value("progress", "rm", 0))
 		unlocked = c.get_value("progress", "unlocked_room", 1)
@@ -110,6 +123,7 @@ func load_cfg():
 		sfx = c.get_value("settings", "sfx_enabled", true)
 		music = c.get_value("settings", "music_enabled", true)
 		coins = c.get_value("progress", "coins", [])
+		bank = int(c.get_value("progress", "bank", coins.size()))
 		cleared.clear()
 		for r in saved_cleared:
 			cleared.append(int(r))
@@ -143,6 +157,7 @@ func bank_coins():
 	for id in pending:
 		if not coins.has(id):
 			coins.append(id)
+			bank += 1
 	pending.clear()
 	
 		

@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 		bl.text= "Best: %.1fs" % GS.best[GS.rm]
 	else:
 		bl.text = "Best: --"
-	cl.text = "Coins: %d" % (GS.coins.size()+ GS.pending.size())
+	cl.text = "Coins: %d" % (GS.bank+ GS.pending.size())
 
 
 func reset_timer():

@@ -106,6 +106,8 @@
 extends Node2D
 signal win
 signal die
+@export var twostar = 20
+@export var threestar = 12
 
 @onready var spawn = $Spawn
 @onready var goal = $Objects/Goal
@@ -124,3 +126,12 @@ func _win(b):
 func _die(b):
 	if b.name == "Player":
 		die.emit()
+
+
+
+func stars_for(t: float):
+	if t <= threestar:
+		return 3
+	if t <= twostar:
+		return 2
+	return 1

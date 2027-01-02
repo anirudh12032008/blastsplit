@@ -147,6 +147,8 @@ sources/0 = SubResource("TileSetAtlasSource_sej8t")
 
 [node name="rm" type="Node2D" unique_id=1877203312]
 script = ExtResource("1_tw3bn")
+twostar = 16
+threestar = 10
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1039053939]
 position = Vector2(-1, 0)
