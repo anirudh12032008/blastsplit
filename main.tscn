@@ -107,7 +107,6 @@ _data = {
 script = ExtResource("1_kek77")
 
 [node name="MobileUI" type="CanvasLayer" parent="." unique_id=879267374]
-visible = false
 
 [node name="BtnLeft" type="TouchScreenButton" parent="MobileUI" unique_id=240308990 groups=["Touch"]]
 position = Vector2(16, 214)
@@ -135,11 +134,27 @@ action = "jump"
 visibility_mode = 1
 
 [node name="BtnShoot" type="TouchScreenButton" parent="MobileUI" unique_id=2053522104 groups=["Touch"]]
+visible = false
 position = Vector2(444.99997, 214)
 rotation = 1.5707964
 scale = Vector2(0.022687925, 0.02263422)
 texture_normal = ExtResource("3_272bh")
 action = "shoot"
+visibility_mode = 1
+
+[node name="Touchaim" type="VirtualJoystick" parent="MobileUI" unique_id=127711837]
+offset_left = 240.0
+offset_top = 48.0
+offset_right = 480.0
+offset_bottom = 198.0
+joystick_mode = 2
+joystick_size = 60.0
+tip_size = 24.0
+deadzone_ratio = 0.3
+action_left = &"aim_left"
+action_right = &"aim_right"
+action_up = &"aim_up"
+action_down = &"aim_down"
 visibility_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1183491327]
@@ -243,5 +258,6 @@ color = Color(1, 0.8, 0.2509804, 1)
 wait_time = 0.6
 one_shot = true
 
+[connection signal="flicked" from="MobileUI/Touchaim" to="Player" method="_aimflicked"]
 [connection signal="pressed" from="Hud/PauseBtn2" to="Pause" method="_toggle"]
 [connection signal="timeout" from="Rptimer" to="." method="_on_rptimer_timeout"]
